@@ -57,11 +57,11 @@ class PerformanceTestSuite:
         # Test commands to benchmark
         self.test_commands = [
             # Fast commands
-            {"category": "fast", "command": "python lib/validate_plugin.py", "expected_time": 0.5},
-            {"category": "fast", "command": "python lib/simple_test_script.py", "expected_time": 0.5},
+            {"category": "fast", "command": "python lib/validate-claude-plugin.py", "expected_time": 0.5},
+            {"category": "fast", "command": "python lib/pattern_storage.py stats", "expected_time": 0.5},
             # Medium commands
             {"category": "medium", "command": "python lib/comprehensive_quality_analysis.py --dir .", "expected_time": 2.0},
-            {"category": "medium", "command": "python lib/plugin_validator.py", "expected_time": 2.0},
+            {"category": "medium", "command": "python lib/claude_plugin_validator.py --dir .", "expected_time": 2.0},
             # Slow commands
             {
                 "category": "slow",
@@ -347,9 +347,9 @@ class PerformanceTestSuite:
         def run_concurrent_test(num_workers: int) -> Dict[str, Any]:
             """Run concurrent test with specified number of workers"""
             commands = [
-                "python lib/validate_plugin.py",
-                "python lib/simple_test_script.py",
-                "python lib/command_validator.py --help",
+                "python lib/validate-claude-plugin.py",
+                "python lib/pattern_storage.py stats",
+                "python lib/learning_analytics.py show",
             ]
 
             start_time = time.time()
@@ -412,7 +412,7 @@ class PerformanceTestSuite:
         print("Testing for memory leaks...")
 
         # Command to execute repeatedly
-        test_command = "python lib/validate_plugin.py"
+        test_command = "python lib/validate-claude-plugin.py"
         iterations = 20
 
         memory_samples = []
@@ -487,10 +487,10 @@ class PerformanceTestSuite:
 
         # Simulate context by running multiple different commands
         commands_sequence = [
-            "python lib/validate_plugin.py",
-            "python lib/simple_test_script.py",
-            "python lib/command_validator.py --help",
-            "python lib/plugin_validator.py",
+            "python lib/validate-claude-plugin.py",
+            "python lib/pattern_storage.py stats",
+            "python lib/learning_analytics.py show",
+            "python lib/claude_plugin_validator.py --dir .",
             "python lib/validate_yaml_frontmatter.py --help",
         ]
 

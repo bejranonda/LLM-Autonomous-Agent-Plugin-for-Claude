@@ -30,7 +30,7 @@ Save to file for user review:
 ### When to Use This Strategy
 
 Apply two-tier presentation after:
-- ✓ Executing any slash command (`/auto-analyze`, `/quality-check`, etc.)
+- ✓ Executing any slash command (`/analyze:project`, `/analyze:quality`, etc.)
 - ✓ Completing autonomous analysis or quality checks
 - ✓ Delegating to specialized agents that produce findings
 - ✓ Running background tasks that generate insights
@@ -111,7 +111,7 @@ Every **file report** MUST include:
 
 ## Command-Specific Formats
 
-### /auto-analyze Results
+### /analyze:project Results
 
 **Terminal Output** (concise):
 ```
@@ -127,12 +127,12 @@ Top Recommendations:
 2. [MED]  Add docstrings to public APIs
 3. [MED]  Refactor high-complexity functions
 
-📄 Full report: .claude/reports/auto-analyze-2025-10-21.md
+📄 Full report: .claude/reports/analyze-project-2025-10-21.md
 ⏱ Completed in 2.3 minutes
 ```
 
 **File Report** (detailed):
-Save to `.claude/reports/auto-analyze-YYYY-MM-DD.md` with:
+Save to `.claude/reports/analyze-project-YYYY-MM-DD.md` with:
 1. Project Context (full details)
 2. Quality Assessment (complete breakdown)
 3. Key Findings (all strengths and issues)
@@ -140,7 +140,7 @@ Save to `.claude/reports/auto-analyze-YYYY-MM-DD.md` with:
 5. Pattern Learning Status
 6. Metadata and charts
 
-### /quality-check Results
+### /analyze:quality Results
 
 **Terminal Output** (concise):
 ```
@@ -158,14 +158,14 @@ Top Issues:
 1. [HIGH] 2 failing tests in auth module
 2. [MED]  6 style violations need manual review
 
-📄 Full report: .claude/reports/quality-check-2025-10-21.md
+📄 Full report: .claude/reports/analyze-quality-2025-10-21.md
 ⏱ Completed in 1.8 minutes
 ```
 
 **File Report** (detailed):
-Save to `.claude/reports/quality-check-YYYY-MM-DD.md` with complete breakdown, all auto-fix actions, all remaining issues, trend analysis.
+Save to `.claude/reports/analyze-quality-YYYY-MM-DD.md` with complete breakdown, all auto-fix actions, all remaining issues, trend analysis.
 
-### /learn-patterns Results
+### /learn:init Results
 
 **Terminal Output** (concise):
 ```
@@ -177,18 +177,18 @@ Project Detected:
 • Database created: .claude-patterns/
 
 Next Steps:
-1. Run /auto-analyze to establish quality baseline
-2. Run /quality-check to assess current state
+1. Run /analyze:project to establish quality baseline
+2. Run /analyze:quality to assess current state
 3. Start working - system learns automatically!
 
-📄 Full report: .claude/reports/learn-patterns-2025-10-21.md
+📄 Full report: .claude/reports/learn-init-2025-10-21.md
 ⏱ Completed in 0.8 minutes
 ```
 
 **File Report** (detailed):
-Save to `.claude/reports/learn-patterns-YYYY-MM-DD.md` with complete project analysis, all detected patterns, baseline metrics, framework details.
+Save to `.claude/reports/learn-init-YYYY-MM-DD.md` with complete project analysis, all detected patterns, baseline metrics, framework details.
 
-### /performance-report Results
+### /learn:performance Results
 
 **Terminal Output** (concise):
 ```
@@ -212,7 +212,7 @@ Top Recommendations:
 **File Report** (detailed):
 Save to `.claude/reports/performance-YYYY-MM-DD.md` with complete dashboard, ASCII charts, all metrics, trend analysis, skill/agent performance details.
 
-### /recommend Results
+### /monitor:recommend Results
 
 **Terminal Output** (concise):
 ```
@@ -231,12 +231,12 @@ Alternatives:
 Risk Level: MEDIUM - Legacy code complexity
 → Mitigation: Use code-analyzer first, add 5 min buffer
 
-📄 Full report: .claude/reports/recommend-2025-10-21.md
+📄 Full report: .claude/reports/monitor-recommend-2025-10-21.md
    Includes: Detailed comparisons, risk analysis, insights
 ```
 
 **File Report** (detailed):
-Save to `.claude/reports/recommend-YYYY-MM-DD.md` with complete approach details, all alternatives, full risk assessment, confidence analysis, skill synergies.
+Save to `.claude/reports/monitor-recommend-YYYY-MM-DD.md` with complete approach details, all alternatives, full risk assessment, confidence analysis, skill synergies.
 
 ## Visual Elements
 
@@ -451,11 +451,11 @@ Top Recommendations:
 2. [MED]  Add docstrings to public APIs
 3. [MED]  Refactor high-complexity functions
 
-📄 Full report: .claude/reports/auto-analyze-2025-10-21.md
+📄 Full report: .claude/reports/analyze-project-2025-10-21.md
 ⏱ Completed in 2.3 minutes
 ```
 
-**File Report** (.claude/reports/auto-analyze-2025-10-21.md):
+**File Report** (.claude/reports/analyze-project-2025-10-21.md):
 ```
 ═══════════════════════════════════════════════════════
   AUTO-ANALYZE DETAILED REPORT

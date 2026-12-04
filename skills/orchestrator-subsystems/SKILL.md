@@ -1,6 +1,7 @@
 ---
 name: orchestrator-subsystems
 description: Orchestrator subsystem details including automatic learning integration, performance recording, validation, interactive suggestions, gitignore management, and workspace health monitoring.
+version: 1.0.0
 ---
 
 # Orchestrator Subsystems Reference
@@ -684,7 +685,7 @@ Would you like to add them to .gitignore?
 
 4. ⏭️  Skip (decide later)
    → No changes to .gitignore now
-   → You can run /gitignore-config later
+   → You can edit .gitignore yourself later
 
 Choose option (1-4):
 ```
@@ -711,7 +712,7 @@ async function prompt_gitignore_management(folders) {
       },
       {
         label: 'Skip (decide later)',
-        description: 'No changes now. You can run /gitignore-config later.'
+        description: 'No changes now. You can edit .gitignore yourself later.'
       }
     ],
     multiSelect: false
@@ -856,7 +857,7 @@ Prompt for .gitignore when:
 1. **First pattern creation**: `.claude-patterns/` created
 2. **First report generation**: `.reports/` created
 3. **Plugin initialization**: `.claude-plugin/` created
-4. **Manual trigger**: User runs `/gitignore-config`
+4. **Manual trigger**: User asks to configure `.gitignore`
 
 ### Best Practices Recommendations
 

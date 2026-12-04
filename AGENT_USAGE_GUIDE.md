@@ -1,8 +1,8 @@
 # Agent Usage Guide
 ## Autonomous Agent Plugin for Claude Code
 
-**Version**: 5.3.3
-**Updated**: 2025-10-28
+**Applies to**: v8.5.1
+**Updated**: 2026-12-04
 **Purpose**: Guide for selecting and using specialized agents effectively
 
 ---
@@ -25,9 +25,9 @@ The `orchestrator` agent is your primary choice for 90% of tasks. It automatical
 
 **Example usage**:
 ```
-Task("Analyze this project for code quality issues", "orchestrator")
-Task("Generate documentation for the API endpoints", "orchestrator")
-Task("Fix the failing tests and optimize performance", "orchestrator")
+Task("Analyze this project for code quality issues", "autonomous-agent:orchestrator")
+Task("Generate documentation for the API endpoints", "autonomous-agent:orchestrator")
+Task("Fix the failing tests and optimize performance", "autonomous-agent:orchestrator")
 ```
 
 ---
@@ -224,6 +224,20 @@ Task("Fix the failing tests and optimize performance", "orchestrator")
 - Auto-debugging
 - Quality assurance
 
+### Other Agents
+
+These agents are mostly called by the orchestrator, but you can ask for them directly too:
+
+- `strategic-planner`: turns the analysis agents' recommendations into an execution plan
+- `preference-coordinator`: applies your learned preferences to decisions
+- `post-execution-validator`: checks finished work across five layers before delivery
+- `performance-optimizer`: finds speed and resource improvements in an implementation
+- `continuous-improvement`: looks for improvements in code, architecture and process
+- `frontend-design-enhancer`: improves typography, color, layout and motion of a frontend
+- `web-search-smart`: web search with a fallback when the WebSearch tool fails
+
+Seven more agents (`agi-architect`, `autonomous-creativity-engine`, `dimensional-computing-framework`, `global-intelligence-network`, `neural-evolution-engine`, `quantum-computing-integrator`, `transcendent-capabilities-architect`) are prompt experiments. Don't expect them to do what their names suggest.
+
 ---
 
 ## 🎛️ Advanced Agent Selection
@@ -239,21 +253,23 @@ Use specialized agents directly when you need:
 
 ### Direct Agent Usage Examples
 
+You don't call `Task` yourself. Ask Claude in plain language, for example "use the autonomous-agent:security-auditor agent to scan for OWASP Top 10 issues", and Claude makes the call. The examples below show the call Claude makes. To run a whole session as the orchestrator, start Claude Code with `claude --agent autonomous-agent:orchestrator`.
+
 ```bash
 # Frontend-specific issues
-Task("Fix TypeScript errors in React components", "frontend-analyzer")
+Task("Fix TypeScript errors in React components", "autonomous-agent:frontend-analyzer")
 
 # Security audit
-Task("Scan for OWASP Top 10 vulnerabilities", "security-auditor")
+Task("Scan for OWASP Top 10 vulnerabilities", "autonomous-agent:security-auditor")
 
 # Performance optimization
-Task("Analyze application performance bottlenecks", "performance-analytics")
+Task("Analyze application performance bottlenecks", "autonomous-agent:performance-analytics")
 
 # API documentation
-Task("Generate OpenAPI specification from backend", "api-contract-validator")
+Task("Generate OpenAPI specification from backend", "autonomous-agent:api-contract-validator")
 
 # Test generation
-Task("Create comprehensive test suite for user authentication", "test-engineer")
+Task("Create comprehensive test suite for user authentication", "autonomous-agent:test-engineer")
 ```
 
 ---
@@ -274,7 +290,7 @@ The `orchestrator` follows this pattern:
 
 ```bash
 # Example: Comprehensive code quality improvement
-Task("Improve code quality across the entire project", "orchestrator")
+Task("Improve code quality across the entire project", "autonomous-agent:orchestrator")
 
 # Orchestrator might delegate to:
 # 1. code-analyzer - Identify architectural issues
@@ -302,8 +318,8 @@ Task("Improve code quality across the entire project", "orchestrator")
 ### 3. Combine Agents When Needed
 ```bash
 # First analyze, then fix
-Task("Analyze security vulnerabilities", "security-auditor")
-Task("Fix identified security issues", "quality-controller")
+Task("Analyze security vulnerabilities", "autonomous-agent:security-auditor")
+Task("Fix identified security issues", "autonomous-agent:quality-controller")
 ```
 
 ### 4. Trust the Learning System
@@ -318,34 +334,34 @@ Task("Fix identified security issues", "quality-controller")
 ### 1. Using Incorrect Agent Names
 ```bash
 # ❌ INCORRECT - These don't exist:
-Task("description", "autonomous-agent")
-Task("description", "autonomous-agent:debug-evaluator")
-Task("description", "autonomous-agent:code-analyzer")
+Task("description", "autonomous-agent")                  # the plugin name, not an agent
+Task("description", "autonomous-agent:debug-evaluator")  # no agent with this name
+Task("description", "code-analyzer")                     # missing the plugin prefix
 
-# ✅ CORRECT - These exist:
-Task("description", "orchestrator")
-Task("description", "code-analyzer")
-Task("description", "quality-controller")
+# ✅ CORRECT - plugin agents are named <plugin>:<agent>:
+Task("description", "autonomous-agent:orchestrator")
+Task("description", "autonomous-agent:code-analyzer")
+Task("description", "autonomous-agent:quality-controller")
 ```
 
 ### 2. Over-specifying Agent Selection
 ```bash
 # ❌ OVERLY COMPLICATED:
-Task("Fix the dashboard", "frontend-analyzer")
+Task("Fix the dashboard", "autonomous-agent:frontend-analyzer")
 # (If dashboard has backend issues too)
 
 # ✅ LET ORCHESTRATOR DECIDE:
-Task("Fix the dashboard", "orchestrator")
+Task("Fix the dashboard", "autonomous-agent:orchestrator")
 # (Will select appropriate combination of agents)
 ```
 
 ### 3. Not Using Orchestrator for Complex Tasks
 ```bash
 # ❌ MISSING OPPORTUNITY:
-Task("Generate complete project documentation", "documentation-generator")
+Task("Generate complete project documentation", "autonomous-agent:documentation-generator")
 
 # ✅ COMPREHENSIVE APPROACH:
-Task("Generate complete project documentation", "orchestrator")
+Task("Generate complete project documentation", "autonomous-agent:orchestrator")
 # (Will use documentation-generator + other agents as needed)
 ```
 
@@ -450,4 +466,4 @@ The system learns from:
 
 ---
 
-*This guide is regularly updated based on usage patterns and system improvements. Last updated: 2025-10-28*
+*Last updated: 2026-12-04*

@@ -153,6 +153,6 @@ Generated: 2025-10-21 11:30:00
 
 ## See Also
 
-- `/auto-analyze` - Autonomous project analysis
-- `/quality-check` - Comprehensive quality control
-- `/learn-patterns` - Initialize pattern learning
+- `/analyze:project` - Autonomous project analysis
+- `/analyze:quality` - Comprehensive quality control
+- `/learn:init` - Initialize pattern learning

@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is an **Autonomous Claude Agent Plugin** that demonstrates true autonomous AI behavior through pattern learning, skill auto-selection, background task execution, comprehensive quality control, and advanced token optimization. The plugin implements a "Brain-Hand Collaboration" model where the orchestrator agent makes strategic decisions autonomously while specialized agents and skills execute tasks with focused expertise and intelligent resource optimization.
 
 **Platform**: Claude Code CLI only (uses subagents, not compatible with claude.ai web/mobile)
-**Version**: 8.5.0
+**Version**: 8.5.1
 
 ## Development Guidelines
 
@@ -89,7 +89,7 @@ python .claude-patterns/dashboard.py --no-browser --port 5001
 ### Component Structure
 
 ```
-.claude-plugin/plugin.json          # Plugin manifest (v8.5.0)
+.claude-plugin/plugin.json          # Plugin manifest (v8.5.1)
 
 agents/                              # 36 specialized agents (4 groups)
 ├── orchestrator.md                 # Four-tier coordinator
@@ -170,7 +170,7 @@ Stores project context, successful patterns, skill effectiveness, and agent perf
 
 **Plugin definition testing** (not executable code):
 
-1. Install: `cp -r . ~/.config/claude/plugins/autonomous-agent/`
+1. Start Claude Code with this checkout loaded: `claude --plugin-dir .` (see `docs/INSTALLATION.md`)
 2. Test: `/learn:init`, `/analyze:project`, `/analyze:quality`
 3. Verify: `cat .claude-patterns/patterns.json`
 

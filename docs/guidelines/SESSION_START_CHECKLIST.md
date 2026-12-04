@@ -42,7 +42,7 @@ py lib/validate-claude-plugin.py
 Expected: `Score: 100/100, Status: PERFECT`. If lower, fix before release. The validator checks:
 
 - `plugin.json` and `marketplace.json` versions match (the v8.4.2 drift bug)
-- Component counts (currently 36 agents / 27 skills / 41 commands / 62 lib)
+- Component counts (currently 36 agents / 27 skills / 41 commands / 61 lib)
 - Markdown validity across all 490+ files
 - Required directory structure
 - Every script that a command, agent, skill or `bin/` wrapper runs exists (v8.5.0)
@@ -53,7 +53,7 @@ Expected: `Score: 100/100, Status: PERFECT`. If lower, fix before release. The v
 py -m pytest tests/ -q
 ```
 
-Expected: `130 passed, 0 skipped, 0 warnings`. Any `skipped` result is a regression of the v8.4.0 test-integrity fix — the `try/except ImportError -> @pytest.mark.skipif` anti-pattern has crept back in. Any warnings should be investigated.
+Expected: `149 passed, 0 skipped, 0 warnings`. Any `skipped` result is a regression of the v8.4.0 test-integrity fix — the `try/except ImportError -> @pytest.mark.skipif` anti-pattern has crept back in. Any warnings should be investigated.
 
 ## Lint Sweep (1 second, before any release)
 
@@ -68,7 +68,7 @@ Expected: `All checks passed!`. Ruff config is in `ruff.toml`.
 Before bumping the version, confirm:
 
 - [ ] Validator: 100/100
-- [ ] pytest: 130 passed / 0 skipped / 0 warnings
+- [ ] pytest: 149 passed / 0 skipped / 0 warnings
 - [ ] ruff: clean
 - [ ] Working tree has only intended changes (`git status` is clean except for staged work)
 - [ ] No `TODO`/`FIXME` introduced in production code (only in approved placeholders)

@@ -146,9 +146,18 @@ COMMON_MISTAKES = {
 }
 
 
+# Claude Code names plugin agents "<plugin>:<agent>", e.g. "autonomous-agent:orchestrator"
+PLUGIN_PREFIX = "autonomous-agent:"
+
+
 def find_closest_agents(user_input, limit=5):
-    """Find the closest matching agent names using fuzzy matching."""
+    """Find the closest matching agent names using fuzzy matching.
+
+    Accepts names with or without the plugin prefix and returns bare names.
+    """
     all_agents = list(AVAILABLE_AGENTS.keys())
+    if user_input.startswith(PLUGIN_PREFIX):
+        user_input = user_input[len(PLUGIN_PREFIX):]
 
     # Check for exact matches first
     if user_input in all_agents:
@@ -201,8 +210,11 @@ def generate_helpful_error(user_input):
             error_msg += f"   {i}. **{agent}** - {description}\n"
 
     error_msg += "\n[INFO] **Naming Convention**:\n"
-    error_msg += "   -  Use simple agent names WITHOUT 'autonomous-agent:' prefix\n"
-    error_msg += "   -  Examples: Task('description', 'orchestrator') or Task('description', 'code-analyzer')\n"
+    error_msg += f"   -  Plugin agents are named with the plugin prefix: '{PLUGIN_PREFIX}<name>'\n"
+    error_msg += (
+        f"   -  Examples: Task('description', '{PLUGIN_PREFIX}orchestrator') "
+        f"or Task('description', '{PLUGIN_PREFIX}code-analyzer')\n"
+    )
     error_msg += "   -  For most tasks, use 'orchestrator' - it will select the right specialized agents\n"
 
     error_msg += "\n[RECOMMENDATION] **Quick Start Guide**:\n"

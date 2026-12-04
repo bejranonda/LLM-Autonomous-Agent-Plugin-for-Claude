@@ -27,7 +27,7 @@ Fully autonomous development from requirements to release-ready implementation. 
 5. **Parameter Validation**: Validates consistency (common failure point)
 6. **Quality Control**: Runs quality checks, auto-fixes issues
 7. **Requirements Verification**: Ensures implementation matches requirements
-8. **Optional Release**: Can trigger `/release-dev` when complete
+8. **Optional Release**: Can trigger `/dev:release` when complete
 
 ## Usage
 
@@ -590,7 +590,7 @@ Parameter Validation: ✅ PASS (100%)
 
 ## Integration with Learning System
 
-The `/dev-auto` command deeply integrates with pattern learning:
+The `/dev:auto` command deeply integrates with pattern learning:
 
 **Learning from Success**:
 - Successful implementation approaches
@@ -676,7 +676,7 @@ The `/dev-auto` command deeply integrates with pattern learning:
 
 ## Agent Delegation
 
-`/dev-auto` delegates to specialized agents:
+`/dev:auto` delegates to specialized agents:
 
 - **code-analyzer**: For code structure analysis
 - **test-engineer**: For test generation and debugging

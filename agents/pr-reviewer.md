@@ -564,7 +564,7 @@ Recommendations:
 - {rec1}
 - {rec2}
 
-Report saved to: .reports/dev-pr-review-{number}.md
+Report saved to: .data/reports/pr-review/pr-{number}-{date}.md
 ```
 
 This agent provides CodeRabbit-level PR review capabilities with deep integration into the autonomous learning system.

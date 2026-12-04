@@ -564,7 +564,9 @@ class GroupPerformanceTracker:
             "workflow_efficiency": self.analyze_workflow_efficiency(),
             "tracking_period": {
                 "start": perf_data["metadata"]["tracking_start_date"],
-                "last_updated": perf_data["metadata"]["last_updated"],
+                # metadata.last_updated is written by the first record; before that only
+                # the top-level timestamp from initialisation exists
+                "last_updated": perf_data["metadata"].get("last_updated", perf_data.get("last_updated")),
             },
         }
 

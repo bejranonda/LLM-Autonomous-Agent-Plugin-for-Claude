@@ -1,6 +1,6 @@
 # Documentation Index
 
-This directory contains organized documentation for the Autonomous Agent Plugin (v8.5.0). For the most current version, always check the [root `CHANGELOG.md`](../CHANGELOG.md) and [`plugin.json`](../.claude-plugin/plugin.json).
+This directory contains organized documentation for the Autonomous Agent Plugin (v8.5.1). For the most current version, always check the [root `CHANGELOG.md`](../CHANGELOG.md) and [`plugin.json`](../.claude-plugin/plugin.json).
 
 ## Directory Structure
 
@@ -13,7 +13,8 @@ This directory contains organized documentation for the Autonomous Agent Plugin 
 
 ### `docs/release-notes/` - Release Notes (v6.0+)
 - [`RELEASE_NOTES.md`](release-notes/RELEASE_NOTES.md) - General release notes index
-- [`RELEASE_NOTES_v8.5.0.md`](release-notes/RELEASE_NOTES_v8.5.0.md) - Latest release (publish readiness: working /learn:analytics, opt-in orchestrator, no personal data shipped)
+- [`RELEASE_NOTES_v8.5.1.md`](release-notes/RELEASE_NOTES_v8.5.1.md) - Latest release (fixes found by testing the docs, rewritten installation and `lib/` docs)
+- [`RELEASE_NOTES_v8.5.0.md`](release-notes/RELEASE_NOTES_v8.5.0.md) - Publish readiness: working /learn:analytics, opt-in orchestrator, no personal data shipped)
 - [`RELEASE_NOTES_v8.4.5.md`](release-notes/RELEASE_NOTES_v8.4.5.md) - Quality metric correctness, Brain MCP documentation
 - [`RELEASE_NOTES_v8.3.0.md`](release-notes/RELEASE_NOTES_v8.3.0.md) - Dashboard rewrite
 - [`RELEASE_NOTES_v7.x.md`](release-notes/) - v7.1.0 through v7.6.3 release notes
@@ -68,7 +69,7 @@ This directory contains organized documentation for the Autonomous Agent Plugin 
 
 ### For Users
 - **Getting Started**: [README.md](../README.md) in the root directory
-- **Latest Release**: [`RELEASE_NOTES_v8.5.0.md`](release-notes/RELEASE_NOTES_v8.5.0.md)
+- **Latest Release**: [`RELEASE_NOTES_v8.5.1.md`](release-notes/RELEASE_NOTES_v8.5.1.md)
 - **Known Issues**: [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md)
 - **Brain MCP Integration**: [`guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md`](guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md)
 
@@ -86,6 +87,6 @@ This directory contains organized documentation for the Autonomous Agent Plugin 
 
 ---
 
-**Last Updated**: 2026-06-21
-**Plugin Version**: 8.5.0
+**Last Updated**: 2026-12-04
+**Plugin Version**: 8.5.1
 **Canonical Changelog**: [`../CHANGELOG.md`](../CHANGELOG.md) (root, Keep a Changelog format)

@@ -211,7 +211,8 @@ class ClaudePluginValidator:
         # Validate command files
         commands_dir = self.plugin_dir / "commands"
         if commands_dir.exists():
-            command_files = list(commands_dir.glob("*.md"))
+            # Commands can sit in category folders (commands/dev/auto.md)
+            command_files = list(commands_dir.glob("**/*.md"))
             valid_commands = 0
             for cmd_file in command_files:
                 if cmd_file.name.startswith("."):
@@ -338,8 +339,13 @@ class ClaudePluginValidator:
         else:
             print("  [OK] Filename characters: All valid")
 
-        # Check line endings in script files
-        for script_file in self.plugin_dir.glob("**/*.py"):
+        # Check line endings where CRLF breaks things: bash fails with "\r: command not found".
+        # Python reads CRLF files fine, so .py files are not checked.
+        shell_scripts = list(self.plugin_dir.glob("**/*.sh"))
+        bin_dir = self.plugin_dir / "bin"
+        if bin_dir.is_dir():
+            shell_scripts += [p for p in bin_dir.iterdir() if p.is_file()]
+        for script_file in shell_scripts:
             try:
                 with open(script_file, "rb") as f:
                     content = f.read()

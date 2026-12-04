@@ -1,6 +1,27 @@
-# Known Issues & Stabilization Roadmap (v8.3.0+)
+# Known Issues
 
-The v8.3.0 release focused on dashboard reliability and dead code removal. Below are currently identified operational constraints:
+Issues fixed in each release, then the ones that remain.
+
+## Resolved in v8.5.1
+
+Found by running every example in the documentation on a fresh install.
+
+- **[FIXED] `/learn:init` broke quality assessment storage**: `pattern_storage.py init` wrote `quality_history.json` as `{"history": []}`, while `assessment_storage.py`, the dashboard and `learning_analytics.py` use `quality_assessments`. The first assessment stored after `/learn:init` failed with `KeyError`. `init` now writes `quality_assessments`, and `assessment_storage.py` adds missing keys to files that older versions created.
+- **[FIXED] Assessments without an execution time crashed**: `assessment_storage.py` compared a missing `execution_time_minutes` with a number.
+- **[FIXED] `/monitor:recommend` and `bin/recommend` crashed** with `UnboundLocalError` for any task whose complexity stayed at the default, such as "add tests".
+- **[FIXED] Performance summaries crashed on a fresh install**: `agent_performance_tracker.py` and `group_performance_tracker.py` raised `KeyError` when there was no data yet.
+- **[FIXED] `/validate:plugin` scored this plugin 0/100**: `claude_plugin_validator.py` counted only top-level command files (1 of 41) and warned about CRLF in Python files instead of shell scripts. It now scores 100/100.
+- **[FIXED] Wrong agent naming advice**: `agent_error_helper.py` told users to call agents without the `autonomous-agent:` prefix, which plugin agents need.
+- **[FIXED] Commands suggested commands that don't exist**: 16 command files and 3 skills still used names from before the category folders (`/auto-analyze`, `/quality-check`, `/organize-workspace` and others), plus `/apply-pr-fixes` and `/apply-fix`, which never existed.
+- **[FIXED] `lib/scripts/validate-plugin.sh` and `.bat` ran deleted scripts.**
+- **[REMOVED] `lib/test_prevention_system.py`** imported modules that no longer exist.
+
+## Resolved in v8.5.0
+
+- **[FIXED] `/learn:analytics` had no script behind it**: `lib/learning_analytics.py` was added.
+- **[FIXED] Skills and agents ran scripts that don't exist**. `lib/validate-claude-plugin.py` now fails CI when a component runs a missing script.
+- **[FIXED] Installing the plugin replaced your main agent** with the orchestrator. See [UPGRADE_GUIDE.md](../UPGRADE_GUIDE.md) to opt back in.
+- **[REMOVED]** Reports, databases and pattern data from the maintainer's machine, and `bin/quality-check`.
 
 ## Resolved in v8.4.5
 
@@ -72,7 +93,10 @@ The v8.3.0 release focused on dashboard reliability and dead code removal. Below
 - **Terminal Parsing Variations**: PowerShell/CMD output parsing differs per system. Workarounds are included but rely on standard stderr.
 
 ### Plugin Size
-- **Large lib/ Directory**: 124 active scripts (78K lines, 6MB) are bundled. Not all are actively used by agents/commands. Future versions may prune unused utilities.
+- **Large lib/ Directory**: 61 scripts (about 23,000 lines) are bundled. Not all are used by agents or commands. Future versions may prune unused utilities.
+
+### Tests
+- **Timing test can fail on a busy machine**: `test_learning_engine.py::TestLearningEngine::test_performance_benchmark` requires 100 pattern captures to finish in under 5 seconds. On a loaded Windows machine it occasionally takes longer. Re-run it before treating a failure as a regression.
 
 ### Data & Tooling Integrity
 - **Auto-fix pattern count mismatch**: `patterns/autofix-patterns.json` declares `statistics.total_patterns: 24`, but only 19 patterns are actually defined across the category arrays (typescript 5, python 5, javascript 3, build_config 3, api_contract 3). Either 5 patterns are unwritten or the statistics block is stale.
@@ -83,4 +107,4 @@ The v8.3.0 release focused on dashboard reliability and dead code removal. Below
 - **Auto-mode classifier blocks Brain MCP settings.json permission self-grants (NOT a bug)**: When `permissions.defaultMode: "auto"`, the classifier prevents agents from editing `~/.claude/settings.json` to add `mcp__brain__*` entries to `permissions.allow`. This is a deliberate permission-self-grant guardrail, not a classifier bug. To add Brain tools to your allow list, edit the file manually. See `docs/guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md`.
 
 ## Reporting Issues
-If you encounter issues, ensure you are running v8.1.0+ installed via `/plugin install`. Run validation with `/validate:plugin`.
+If you encounter issues, update to the latest version first (see [INSTALLATION.md](INSTALLATION.md)) and run `/validate:plugin`. Open an issue on [GitHub](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/issues). Report security problems privately, as described in [SECURITY.md](../SECURITY.md).

@@ -5,7 +5,7 @@ description: Smart web search with automatic fallback when WebSearch fails
 
 # Smart Web Search Command
 
-## Command: `/search-smart <query>`
+## Command: `/research:search-smart <query>`
 
 Intelligent web search that automatically uses the Web Search Fallback system when the WebSearch API fails or hits limits.
 
@@ -20,13 +20,13 @@ Intelligent web search that automatically uses the Web Search Fallback system wh
 
 ```bash
 # Basic search
-/search-smart AI trends 2025
+/research:search-smart AI trends 2025
 
 # Search with specific result count
-/search-smart "quantum computing breakthroughs" -n 10
+/research:search-smart "quantum computing breakthroughs" -n 10
 
 # Search with no cache (fresh results)
-/search-smart "latest news today" --no-cache
+/research:search-smart "latest news today" --no-cache
 ```
 
 ## Features
@@ -165,7 +165,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/lib/web_search_fallback.py "test query" -v
 
 ## When to Use
 
-Use `/search-smart` when:
+Use `/research:search-smart` when:
 - WebSearch frequently fails
 - You need guaranteed results
 - Searching for current events

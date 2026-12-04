@@ -387,7 +387,7 @@ Phase 4: Reporting (Sequential)
 - Project has both backend and frontend directories
 - docker-compose.yml detected with multiple services
 - Multiple package.json or requirements.txt files found
-- User runs `/validate-fullstack` command
+- User runs `/validate:fullstack` command
 
 **Manual triggers**:
 - User mentions "full-stack", "backend and frontend", "API integration"

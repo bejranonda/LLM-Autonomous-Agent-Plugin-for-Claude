@@ -45,7 +45,7 @@ All features from `/git-release-workflow` are available in `/dev:release`, inclu
 
 ### Full Documentation
 
-See the complete documentation at: `commands/release-dev.md`
+See the complete documentation at: `commands/dev/release.md`
 
 Or run:
 ```bash

@@ -490,16 +490,11 @@ Saved to: `.data/reports/pr-review/pr-{NUMBER}-{YYYY-MM-DD}.md`
 
 ## One-Click Fixes Available
 
-{COUNT} issues can be fixed automatically. Apply all fixes with:
+{COUNT} issues can be fixed automatically. To apply them, ask in the same session, for example:
 
-```bash
-/apply-pr-fixes {PR_NUMBER}
-```
-
-Or apply individual fixes:
-
-```bash
-/apply-fix {ISSUE_ID}
+```text
+apply all auto-fixable issues from the PR {PR_NUMBER} review
+apply fix {ISSUE_ID}
 ```
 
 ---
@@ -623,12 +618,9 @@ except Exception as e:
 
 After review:
 
-```bash
-/apply-pr-fixes {PR_NUMBER}     # Apply all auto-fixable issues
-/apply-fix {ISSUE_ID}           # Apply specific fix
-/dev:pr-review-history          # Show review history
-/learn:analytics                # Review performance analytics
-```
+- Ask in the same session to apply the auto-fixable issues, all of them or by issue ID
+- `/analyze:quality` to check quality after applying fixes
+- `/learn:analytics` to see what the plugin has learned from reviews
 
 ---
 

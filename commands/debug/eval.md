@@ -176,7 +176,7 @@ Comprehensive analysis including:
 
 ## Integration with AI Debugging Performance Index
 
-Each `/eval-debug` execution automatically:
+Each `/debug:eval` execution automatically:
 1. Records debugging task in quality history
 2. Calculates QIS based on quality improvements made
 3. Measures time efficiency for problem resolution
@@ -188,17 +188,17 @@ Each `/eval-debug` execution automatically:
 
 ### Analyze Dashboard Data Inconsistency
 ```bash
-/eval-debug dashboard
+/debug:eval dashboard
 ```
 
 ### Validate Performance Index Calculations
 ```bash
-/eval-debug performance-index
+/debug:eval performance-index
 ```
 
 ### Comprehensive Data Validation
 ```bash
-/eval-debug data-validation
+/debug:eval data-validation
 ```
 
 ## Benefits

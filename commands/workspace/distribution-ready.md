@@ -308,8 +308,8 @@ Ready for: Marketplace distribution and GitHub release
 # Validate structure
 /validate:fullstack
 
-# Run tests
-/test:comprehensive
+# Run tests and quality checks
+/analyze:quality
 ```
 
 ## Learning System Integration

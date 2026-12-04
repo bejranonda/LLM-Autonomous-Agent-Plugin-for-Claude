@@ -1,300 +1,81 @@
-# Plugin Validation System
+# Plugin validation
 
-## Overview
+Two scripts validate Claude Code plugins. Both need PyYAML (`pip install pyyaml`, included in `requirements.txt`).
 
-The `plugin_validator.py` script provides comprehensive validation and quality assurance for the Autonomous Agent Plugin. It checks plugin structure, documentation consistency, JSON manifests, agent/skill compliance, and generates detailed reports with recommendations.
+| Script | Validates | Used by |
+|---|---|---|
+| `validate-claude-plugin.py` | This plugin, before a release | CI, `lib/scripts/validate-plugin.sh` and `.bat` |
+| `claude_plugin_validator.py` | Any plugin folder | `/validate:plugin` and the `claude-plugin-validator` agent |
 
-## Features
+Claude Code also has its own check: `claude plugin validate <path>`. Run it as well before publishing; it checks things these scripts don't, such as which hosts the plugin declares.
 
-### Comprehensive Validation Checks
+## validate-claude-plugin.py
 
-1. **Plugin Manifest Validation**
-   - Required fields validation (name, version, description, author, repository)
-   - Version format checking (semantic versioning x.y.z)
-   - JSON syntax validation
-
-2. **Directory Structure Verification**
-   - Required directories: agents/, skills/, commands/, lib/
-   - Optional directories: patterns/
-   - File vs directory path validation
-
-3. **Agent File Validation**
-   - YAML frontmatter validation
-   - Required frontmatter fields (name, description)
-   - Content quality assessment
-   - Agent count verification
-
-4. **Skill File Validation**
-   - Skill directory structure (skills/*/SKILL.md)
-   - YAML frontmatter validation
-   - Required fields (name, description, version)
-   - Content quality checks
-
-5. **Command File Validation**
-   - Command documentation structure
-   - Usage section validation
-   - Example code presence
-
-6. **Documentation Quality Assessment**
-   - README.md completeness (Installation, Usage, Features)
-   - CLAUDE.md project instructions
-   - LICENSE file presence
-   - Documentation quality scoring
-
-7. **Version Consistency Checking**
-   - Cross-reference version numbers across files
-   - Detect version mismatches
-   - Validate semantic versioning
-
-8. **YAML Frontmatter Validation**
-   - Syntax validation for all markdown files
-   - Required field checking
-   - Frontmatter completeness
-
-9. **Cross-Reference Validation**
-   - Broken link detection
-   - File reference validation
-   - Component count consistency
-
-10. **Quality Assurance**
-    - Large file detection (performance impact)
-    - Sensitive information scanning
-    - Common issue detection
-
-## Usage
-
-### Command Line Interface
+Run it from the plugin root. It takes no options.
 
 ```bash
-# Basic validation (current directory)
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py
-
-# Specific plugin directory
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --dir /path/to/plugin
-
-# Save report with custom name
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --output my-validation-report.json
-
-# Quiet mode (summary only)
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --quiet
-
-# JSON output format
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --format json
+python lib/validate-claude-plugin.py
+# or
+./lib/scripts/validate-plugin.sh        # Linux and macOS
+lib\scripts\validate-plugin.bat         # Windows
 ```
 
-### Windows PowerShell Example
+It checks:
 
-```powershell
-# Validate and save report
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --dir "." --output "validation-$(Get-Date -Format 'yyyy-MM-dd').json"
+- **Manifest**: `.claude-plugin/plugin.json` is valid JSON with `name`, `version` (x.y.z), `description` and `author`
+- **Directory structure**: `.claude-plugin/` exists, and counts agents, skills, commands and `lib/` files
+- **Marketplace sync**: the version listed in `.claude-plugin/marketplace.json` matches `plugin.json`
+- **File formats**: every Markdown file with frontmatter has valid YAML
+- **Script references**: every script that a command, agent, skill or `bin/` wrapper runs (`${CLAUDE_PLUGIN_ROOT}/lib/...`, `$ROOT/lib/...` or `'script': 'lib/...'`) exists
 
-# Quick check with exit code
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --quiet
-if ($LASTEXITCODE -eq 0) {
-    Write-Host "Plugin validation PASSED" -ForegroundColor Green
-} else {
-    Write-Host "Plugin validation FAILED" -ForegroundColor Red
-}
+Problems are either issues (minus 10 points each) or warnings (minus 2 points each). Any issue fails the run with exit code 1; otherwise the exit code is 0. A missing script is an issue, so CI fails when a component runs a script that doesn't exist.
+
+## claude_plugin_validator.py
+
+```bash
+python lib/claude_plugin_validator.py --dir path/to/plugin
+python lib/claude_plugin_validator.py --dir path/to/plugin --strict   # warnings fail too
 ```
 
-### Windows CMD Example
+It checks:
 
-```cmd
-REM Validate with timestamp
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --output "validation-%date:~-4,4%%date:~-7,2%%date:~-10,2%.json"
+- **Manifest**: required fields, version format, description length, author, file size
+- **Directory structure**: `agents/`, `skills/`, `commands/` (including category subfolders) and `lib/`
+- **Frontmatter**: agents, skills and commands have valid YAML with `name` and `description`; skills should also have `version`
+- **Encoding**: all text files are UTF-8
+- **Cross-platform**: no characters in file names that Windows rejects, and no CRLF line endings in shell scripts (`*.sh`, `bin/`), which bash cannot run
+- **Installation readiness**: the plugin can be installed as it is
 
-REM Check validation result
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --quiet
-if %errorlevel% equ 0 (
-    echo Plugin validation PASSED
-) else (
-    echo Plugin validation FAILED
-)
-```
+It prints a score (100, minus 10 per issue and 2 per warning) and a summary.
 
-## Output Format
+| Exit code | Meaning |
+|---|---|
+| 0 | Passed (with `--strict`: no warnings either) |
+| 1 | Issues found, or warnings with `--strict` |
+| 2 | The validator itself crashed |
 
-### Console Output (Text Format)
-
-```
-============================================================
-PLUGIN VALIDATION RESULTS
-============================================================
-Plugin is in excellent condition!
-Quality Score: 100/100 (0 issues, 4 warnings)
-
-Warnings (4):
-  • Missing license file: LICENSE
-  • Command missing usage section: validate-fullstack.md
-  • autofix-patterns.json has unexpected structure
-  • Documentation quality could be improved: 70%
-
-Validations Passed (8):
-  • Plugin manifest is valid and complete
-  • Validated 13 agent files
-  • Validated 9 skill files
-  • Validated 7 command files
-  • Documentation files validated
-  • Version consistency verified: 2.1.1
-  • YAML frontmatter valid in 30 files
-  • Found 13 agents, 9 skills, 7 commands
-============================================================
-
-Detailed report saved to: plugin-validation-report-2025-10-23_11-48-30.json
-```
-
-### JSON Output Format
-
-```json
-{
-  "timestamp": "2025-10-23T11:48:30.123456",
-  "plugin_dir": ".",
-  "overall_score": 100,
-  "quality_level": "Excellent",
-  "issues_count": 0,
-  "warnings_count": 4,
-  "fixes_count": 8,
-  "issues": [],
-  "warnings": [
-    "Missing license file: LICENSE",
-    "Command missing usage section: validate-fullstack.md"
-  ],
-  "fixes": [
-    ["manifest_valid", "Plugin manifest is valid and complete"],
-    ["agents_valid", "Validated 13 agent files"]
-  ],
-  "summary": "Plugin is in excellent condition!..."
-}
-```
-
-## Quality Scoring System
-
-The validator calculates a quality score from 0-100 based on:
-
-- **Critical Issues**: -5 to -30 points each
-- **Warnings**: No score impact, but documented
-- **Passed Validations**: Positive indicators
-
-### Score Levels
-
-- **90-100**: Excellent - Production ready
-- **80-89**: Good - Minor issues
-- **70-79**: Acceptable - Needs some improvements
-- **60-69**: Needs Improvement - Significant issues
-- **0-59**: Poor - Critical issues must be addressed
-
-## Exit Codes
-
-- **0**: Success (Score ≥ 70)
-- **1**: Issues found (Score < 70)
-- **2**: Validation failed (Exception occurred)
-
-## Integration with CI/CD
-
-### GitHub Actions Example
+## In GitHub Actions
 
 ```yaml
-name: Plugin Validation
-
-on: [push, pull_request]
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v3
-
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.9'
-
-    - name: Install dependencies
-      run: pip install PyYAML
-
-    - name: Validate plugin
-      run: python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py
-
-    - name: Upload validation report
-      uses: actions/upload-artifact@v3
-      if: always()
-      with:
-        name: validation-report
-        path: plugin-validation-report-*.json
+- uses: actions/setup-python@v5
+  with:
+    python-version: '3.10'
+- run: pip install pyyaml
+- run: python lib/validate-claude-plugin.py
 ```
 
-### Windows Task Scheduler Example
+This repository's [CI workflow](../.github/workflows/ci.yml) does the same after the tests and lint.
 
-```powershell
-# Create a scheduled task to run validation weekly
-$action = New-ScheduledTaskAction -Execute "python" -Argument "lib\plugin_validator.py --quiet"
-$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 2am
-Register-ScheduledTask -Action $action -Trigger $trigger -TaskName "Plugin Validation" -Description "Validate Autonomous Agent Plugin weekly"
-```
+## Common problems
 
-## Common Issues and Fixes
+**`ModuleNotFoundError: No module named 'yaml'`**: run `pip install pyyaml`.
 
-### Missing Dependencies
+**`UnicodeEncodeError` on Windows**: a script printed a non-ASCII character. Scripts in `lib/` print ASCII only; set `PYTHONIOENCODING=utf-8` if you see this with other output.
 
-If you encounter `ModuleNotFoundError: No module named 'yaml'`:
+**CRLF warnings for shell scripts on Windows**: Git converted line endings when checking out. This repository's `.gitattributes` keeps `*.sh` and `bin/*` as LF; for files checked out before it existed, delete them and run `git checkout -- <file>`.
 
-```bash
-pip install PyYAML
-```
+**"runs lib/x.py, which does not exist"**: a command, agent or skill refers to a script that was renamed or removed. Fix the reference or add the script.
 
-### Unicode Encoding Issues (Windows)
+## Adding a check
 
-The validator automatically handles Unicode encoding for Windows environments. All emoji characters have been replaced with plain text equivalents.
-
-### Permission Issues
-
-Ensure the script has read permissions for all plugin files and write permissions for the output directory.
-
-## Development
-
-### Adding New Validation Rules
-
-1. Add a new validation method to the `PluginValidator` class
-2. Call the method from `validate_all()`
-3. Use consistent error/warning/fix categorization
-4. Update documentation
-
-### Testing
-
-```bash
-# Test with quiet mode
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --quiet
-
-# Test JSON output
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --format json
-
-# Test specific plugin directory
-python ${CLAUDE_PLUGIN_ROOT}/lib/plugin_validator.py --dir ./test-plugin
-```
-
-## Troubleshooting
-
-### Common Error Messages
-
-- **"No such file or directory"**: Check that the plugin directory exists
-- **"ModuleNotFoundError"**: Install PyYAML dependency
-- **"Permission denied"**: Check file read/write permissions
-- **"JSON decode error"**: Fix syntax errors in JSON files
-
-### Debug Mode
-
-For detailed debugging, modify the script to enable verbose output by adding print statements in validation methods.
-
-## Contributing
-
-When contributing to the validation system:
-
-1. Follow the existing code style and patterns
-2. Add comprehensive documentation for new features
-3. Test across different platforms (Windows, Linux, Mac)
-4. Update this README with new validation rules
-5. Maintain backward compatibility
-
-## License
-
-This validation script is part of the Autonomous Agent Plugin and follows the same MIT license terms.
+Add a function to `validate-claude-plugin.py` that returns `(issues, warnings)` and call it from `main()`, or a method to `ClaudePluginValidator` that appends to `self.issues` and `self.warnings`. Add a test in `tests/unit/`.

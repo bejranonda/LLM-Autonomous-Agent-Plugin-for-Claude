@@ -378,14 +378,10 @@ cursor.execute(query, (username,))
 - **Code Quality**: 5 auto-fixable
 - **Security**: 2 auto-fixable
 
-Apply all fixes:
-```bash
-/apply-static-analysis-fixes
-```
-
-Apply specific fixes:
-```bash
-/apply-fix {issue-fingerprint}
+To apply them, ask in the same session, for example:
+```text
+apply all auto-fixable issues from the static analysis
+apply fix {issue-fingerprint}
 ```
 
 ---
@@ -449,7 +445,7 @@ Note: Score uses weighted algorithm with diminishing returns
 ## Next Steps
 
 1. **Address Critical Issues**: Fix 2 critical security vulnerabilities
-2. **Apply Auto-fixes**: Run `/apply-static-analysis-fixes` for 45 fixable issues
+2. **Apply Auto-fixes**: Ask Claude to apply the 45 fixable issues
 3. **Manual Review**: Review 8 error-level issues requiring manual fixes
 4. **Continuous Monitoring**: Integrate into CI/CD pipeline
 5. **Re-run Analysis**: Verify quality score improvement

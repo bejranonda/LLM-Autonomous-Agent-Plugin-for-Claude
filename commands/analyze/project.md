@@ -115,7 +115,7 @@ Generated: 2025-10-21 14:30:00
 +- All Recommendations --------------------------------+
 | 1. [HIGH] Fix 4 failing tests in auth module         |
 |    -> Expected quality impact: +4 points               |
-|    -> Run /quality-check for auto-fix                  |
+|    -> Run /analyze:quality for auto-fix                |
 |                                                       |
 | 2. [MED] Add docstrings to 12 public functions       |
 |    -> Improves maintainability and API documentation  |

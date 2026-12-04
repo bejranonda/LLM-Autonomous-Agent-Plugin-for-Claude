@@ -1,332 +1,115 @@
-# Lib Directory - Python Utility Scripts
+# lib/: Python scripts
 
-This directory contains optional Python utility scripts that enhance the Autonomous Claude Agent Plugin with programmatic pattern learning, task management, and quality tracking capabilities.
+The agents, skills and commands are Markdown. Some commands also run Python scripts from this folder, for example to store patterns, print analytics or start the dashboard. Commands call them as `python ${CLAUDE_PLUGIN_ROOT}/lib/<script>.py`.
 
-## Overview
+## Requirements
 
-These scripts provide production-ready implementations for:
-- **pattern_storage.py**: JSON-based pattern learning and retrieval
-- **task_queue.py**: Priority-based task queue management
-- **quality_tracker.py**: Quality metrics tracking and trend analysis
+- Python 3.10 or newer (the version CI tests)
+- `pip install -r requirements.txt` from the plugin root installs everything the scripts use. Most scripts only need the standard library; `dashboard.py` needs Flask, and the validators need PyYAML.
 
-## Important: Fallback Mechanism
+If Python is missing, agents and skills that only give instructions still work. Commands that run a script tell you what is missing.
 
-**The plugin works perfectly fine without these Python scripts!**
+## Where data is stored
 
-If Python is not available or these scripts fail to execute, the plugin will automatically fall back to the pure Markdown-based skill system. The agents and skills are designed to work in both modes:
+Scripts that read or write learning data take a directory option (`--dir`, `--storage-dir`, `--data-dir` or `--patterns-dir`, depending on the script). Commands pass `.claude-patterns`, a folder in your project. Without the option, `pattern_storage.py` and `learning_analytics.py` use `${CLAUDE_PLUGIN_DATA}` when it is set, and `.claude-patterns/` in the current directory otherwise.
 
-1. **With Python Scripts** (Enhanced Mode):
-   - Programmatic pattern storage and retrieval
-   - Structured task queue management
-   - Statistical quality analysis
-   - Command-line interface for direct manipulation
+## Shortcuts in bin/
 
-2. **Without Python Scripts** (Pure MD Mode):
-   - Pattern learning using JSON files managed by Claude Code tools
-   - Task tracking via agent delegation and markdown notes
-   - Quality assessment through agent-based evaluation
-   - All core functionality remains intact
+When the plugin is enabled, Claude Code puts these wrappers on the `PATH` of its Bash tool:
 
-## System Requirements
+| Command | Runs |
+|---|---|
+| `dashboard` | `dashboard.py` |
+| `learning-analytics` | `learning_analytics.py` |
+| `pattern-storage` | `pattern_storage.py` |
+| `recommend` | `recommendation_engine.py` |
 
-- Python 3.7 or higher
-- No external dependencies (uses only standard library)
+They use `python3` if it runs, otherwise `python`.
 
-## Installation Check
+## Main scripts
 
-To verify if Python scripts are available:
+### pattern_storage.py: learned patterns
 
 ```bash
-# Check Python version
-python3 --version
+python lib/pattern_storage.py --dir .claude-patterns init
+python lib/pattern_storage.py --dir .claude-patterns stats
+python lib/pattern_storage.py --dir .claude-patterns validate
 
-# Test pattern storage
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py stats --dir .claude-patterns
-
-# Test task queue
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py status --dir .claude-patterns
-
-# Test quality tracker
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py average --dir .claude-patterns
-```
-
-If any of these commands fail, the plugin will automatically use the pure Markdown mode.
-
-## Usage Examples
-
-### Pattern Storage
-
-```bash
-# Store a new pattern
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py store --pattern '{
+python lib/pattern_storage.py --dir .claude-patterns store --pattern '{
   "task_type": "refactoring",
   "context": "authentication module security improvements",
   "skills_used": ["code-analysis", "quality-standards"],
-  "approach": "Applied OWASP guidelines and refactored auth flow",
+  "approach": "Applied OWASP guidelines and refactored the auth flow",
   "quality_score": 0.92
 }'
 
-# Retrieve similar patterns
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py retrieve \
-  --context "authentication security" \
-  --min-quality 0.8 \
-  --limit 5
-
-# Update pattern usage
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py update \
-  --pattern-id pattern_20251021_143022 \
-  --success
-
-# View statistics
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py stats
+python lib/pattern_storage.py --dir .claude-patterns retrieve --context "authentication" --min-quality 0.8 --limit 5
+python lib/pattern_storage.py --dir .claude-patterns update --pattern-id <id> --success
 ```
 
-### Task Queue
+`store` needs `task_type`, `context`, `skills_used`, `approach` and `quality_score` (0.0 to 1.0). Reads and writes use file locking (`msvcrt` on Windows, `fcntl` elsewhere), so several agents can use the store at once.
+
+### learning_analytics.py: what has been learned (`/learn:analytics`)
+
+Read-only. Reports patterns, the quality trend, skill and agent effectiveness, task types and short insights.
 
 ```bash
-# Add a new task
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py add \
-  --name "code_optimization" \
-  --description "Analyze and optimize database queries" \
-  --priority high \
-  --skills "code-analysis,pattern-learning"
-
-# Get next task to execute
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py execute-next
-
-# Update task status
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py update \
-  --task-id task_20251021_143022 \
-  --status running
-
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py update \
-  --task-id task_20251021_143022 \
-  --status completed \
-  --result "Optimized 5 queries, reduced load time by 40%"
-
-# View queue status
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py status
-
-# List all tasks
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py list
-
-# Clear completed tasks
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py clear
+python lib/learning_analytics.py show --dir .claude-patterns
+python lib/learning_analytics.py export-md --output report.md --dir .claude-patterns
+python lib/learning_analytics.py export-json --output report.json --dir .claude-patterns
 ```
 
-### Quality Tracker
+### recommendation_engine.py: workflow recommendations (`/monitor:recommend`)
 
 ```bash
-# Record quality assessment
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py record \
-  --task-id task_20251021_143022 \
-  --score 0.88 \
-  --metrics '{
-    "code_quality": 0.90,
-    "test_coverage": 0.85,
-    "documentation": 0.87,
-    "security": 0.92
-  }'
-
-# View quality trends
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py trends --days 30
-
-# View specific metric trends
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py trends \
-  --days 30 \
-  --metric code_quality
-
-# Get average quality score
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py average --days 30
-
-# View metric statistics
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py stats --days 30
-
-# Show recent quality records
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py recent --limit 10
-
-# Find low quality tasks
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py low-quality \
-  --threshold 0.7 \
-  --days 30
+python lib/recommendation_engine.py --task "add JWT authentication" --dir .claude-patterns
+python lib/recommendation_engine.py --task "add JWT authentication" --format json
 ```
 
-## Integration with Agents
+### dashboard.py: browser dashboard (`/monitor:dashboard`)
 
-The agents automatically detect and use these scripts when available:
-
-### Orchestrator Agent
-```markdown
-# Check if Python utilities are available
-if python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py stats succeeds:
-    use programmatic pattern retrieval
-else:
-    use JSON file reading with Read tool
-```
-
-### Learning Engine Agent
-```markdown
-# Store patterns using best available method
-try python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py store
-fallback to Write tool with JSON manipulation
-```
-
-### Quality Controller Agent
-```markdown
-# Track quality metrics
-try python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py record
-fallback to append to JSON file using Edit tool
-```
-
-## File Locking
-
-All scripts implement file locking (`fcntl.flock`) to support concurrent access. This prevents corruption when multiple agents access the same files simultaneously.
-
-## Error Handling
-
-Scripts provide helpful error messages for:
-- Malformed JSON input
-- Invalid parameter values
-- Missing required fields
-- File access issues
-
-All errors are reported via stderr with detailed descriptions.
-
-## JSON Data Structures
-
-### Pattern Storage (.claude-patterns/patterns.json)
-```json
-[
-  {
-    "pattern_id": "pattern_20251021_143022",
-    "task_type": "feature_implementation",
-    "context": "user authentication system",
-    "skills_used": ["code-analysis", "security"],
-    "approach": "JWT-based authentication with refresh tokens",
-    "quality_score": 0.92,
-    "completion_time_minutes": 45,
-    "artifacts_created": ["auth.py", "test_auth.py"],
-    "timestamp": "2025-10-21T14:30:22",
-    "usage_count": 5,
-    "success_rate": 0.90,
-    "last_used": "2025-10-21T15:45:00"
-  }
-]
-```
-
-### Task Queue (.claude-patterns/task_queue.json)
-```json
-[
-  {
-    "task_id": "task_20251021_143022",
-    "name": "code_optimization",
-    "description": "Optimize database queries in user module",
-    "priority": 3,
-    "status": "completed",
-    "skills": ["code-analysis", "pattern-learning"],
-    "created_at": "2025-10-21T14:30:22",
-    "started_at": "2025-10-21T14:31:00",
-    "completed_at": "2025-10-21T15:15:00",
-    "result": "Reduced query time by 40%",
-    "error": null
-  }
-]
-```
-
-### Quality History (.claude-patterns/quality_history.json)
-```json
-[
-  {
-    "task_id": "task_20251021_143022",
-    "quality_score": 0.88,
-    "timestamp": "2025-10-21T15:15:22",
-    "metrics": {
-      "code_quality": 0.90,
-      "test_coverage": 0.85,
-      "documentation": 0.87,
-      "security": 0.92
-    }
-  }
-]
-```
-
-## Platform Compatibility
-
-### Linux/Mac
-All scripts work out of the box with Python 3.7+.
-
-### Windows
-Windows users should note:
-- File locking uses `fcntl` which requires `pywin32` or works differently
-- Scripts will detect Windows and use appropriate locking mechanism
-- If locking fails, scripts fall back to unlocked mode (safe for single-agent use)
-
-### Cross-Platform Testing
 ```bash
-# Test on current platform
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py stats
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/task_queue.py status
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/quality_tracker.py average
+python lib/dashboard.py --patterns-dir .claude-patterns            # http://127.0.0.1:5000
+python lib/dashboard.py --port 8080 --no-browser
 ```
 
-## Troubleshooting
+It listens on `127.0.0.1` unless you pass `--host`. If the port is taken it tries the next free one.
 
-### Scripts Not Found
-If agents report that Python scripts are not available:
-1. Check Python installation: `python3 --version`
-2. Verify script permissions: `chmod +x lib/*.py`
-3. Try running directly: `python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py --help`
-4. If all fails, plugin will use pure MD mode automatically
+### Learning and performance tracking
 
-### JSON Corruption
-If JSON files become corrupted:
-```bash
-# Backup current files
-cp .claude-patterns/patterns.json .claude-patterns/patterns.json.backup
+These are mostly called by agents after a task:
 
-# Reset files (scripts will recreate)
-rm .claude-patterns/*.json
+| Script | What it tracks | Example |
+|---|---|---|
+| `learning_engine.py` | Pattern capture and quality assessments | `python lib/learning_engine.py --data-dir .claude-patterns status` |
+| `agent_performance_tracker.py` | Results per agent | `python lib/agent_performance_tracker.py --action summary` |
+| `group_performance_tracker.py` | Results per agent group (four-tier model) | `python lib/group_performance_tracker.py --action summary` |
+| `agent_feedback_system.py` | Feedback between agents | `python lib/agent_feedback_system.py --action stats` |
+| `user_preference_learner.py` | Your preferences, learned from approvals and rejections | `python lib/user_preference_learner.py --action summary` |
+| `assessment_storage.py` | Scores from commands, for the dashboard | `python lib/assessment_storage.py --command analyze-quality --score 88` |
 
-# Scripts will auto-recreate empty JSON files
-python3 ${CLAUDE_PLUGIN_ROOT}/lib/pattern_storage.py stats
-```
+### Validation
 
-### Permission Issues
-```bash
-# Fix directory permissions
-chmod 755 .claude-patterns
-chmod 644 .claude-patterns/*.json
+| Script | What it checks |
+|---|---|
+| `validate-claude-plugin.py` | This plugin: manifest, version sync with `marketplace.json`, frontmatter, and that every script a component runs exists. CI runs it. |
+| `claude_plugin_validator.py` | Any Claude Code plugin, used by `/validate:plugin`. `--dir PATH`, `--strict` |
+| `web_page_validator.py` | A web page in a headless browser, used by `/validate:web`. Needs Selenium or Playwright. |
+| `quality_control_check.py` | Scores this repository: syntax, structure, documentation, patterns |
 
-# Fix script permissions
-chmod 755 lib/*.py
-```
+See [VALIDATION_README.md](VALIDATION_README.md) for details.
 
-## Performance Considerations
+### Other
 
-- **Pattern Retrieval**: O(n) search with keyword matching (sufficient for <10k patterns)
-- **Task Queue**: O(n log n) sorting on add/update (fast for <1k tasks)
-- **Quality Tracking**: O(n) for trend analysis (efficient for <5k records)
+- `web_search_fallback.py` (and `.sh`): web search without the WebSearch tool, `python lib/web_search_fallback.py "query" -n 5 -t json`
+- `exec_plugin_script.py`: finds the plugin folder and runs a script from it, `python lib/exec_plugin_script.py <script>.py [args]`
+- `plugin_path_resolver.py`: the path lookup used by `exec_plugin_script.py`
 
-For very large datasets (>10k records), consider implementing database backends.
+Every script prints its options with `--help`.
 
-## Future Enhancements
+## Writing a script
 
-Potential improvements if needed:
-- SQLite backend for large-scale pattern storage
-- Full-text search for pattern retrieval
-- Real-time quality visualization
-- Pattern similarity using embeddings
-- Automated pattern archival
-
-## Contributing
-
-When modifying these scripts:
-1. Maintain zero external dependencies
-2. Preserve command-line interface compatibility
-3. Add comprehensive error handling
-4. Update this README with new features
-5. Test on Linux, Mac, and Windows
-
-## License
-
-Same license as the parent plugin (check root LICENSE file).
+- Print ASCII only (`[OK]`, `[WARN]`, `[ERROR]`). Emoji raise `UnicodeEncodeError` on Windows consoles.
+- Take the data directory as an option, never a hard-coded path.
+- Add tests in `tests/unit/` and run `pytest`, `ruff check lib/ tests/` and `python lib/validate-claude-plugin.py`.
+- If a command, agent or skill runs the script, reference it as `${CLAUDE_PLUGIN_ROOT}/lib/<script>.py`. The validator then checks that it exists.

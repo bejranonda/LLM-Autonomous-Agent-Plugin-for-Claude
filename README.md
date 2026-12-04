@@ -1,6 +1,6 @@
 # Autonomous Agent plugin for Claude Code
 
-[![Version](https://img.shields.io/badge/version-8.5.0-blue.svg)](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/releases/tag/v8.5.0)
+[![Version](https://img.shields.io/badge/version-8.5.1-blue.svg)](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/releases/tag/v8.5.1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#install)
 
@@ -162,7 +162,7 @@ More: [docs/UNIFIED_DASHBOARD_GUIDE.md](docs/UNIFIED_DASHBOARD_GUIDE.md).
 
 ```bash
 pip install -r requirements.txt
-pytest            # 130 tests
+pytest            # 149 tests
 ruff check lib/ tests/
 python lib/validate-claude-plugin.py
 ```
