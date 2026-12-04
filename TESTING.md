@@ -60,6 +60,7 @@ The score itself was unaffected (it uses `ast.parse()`-based `syntax_success_rat
 Every script in the v8.5.1 fixes passed its own checks in isolation. Each one broke on the path users actually take:
 
 - `/learn:init` wrote `quality_history.json` as `{"history": []}`, while every other script reads and writes `quality_assessments`. Each script worked with a file it created itself; the first assessment stored after `/learn:init` failed. `tests/unit/test_quality_history_flow.py` now runs init, store and report in sequence.
+- `learning_engine.py` wrote the same file as a bare list. Its own tests passed, and `status` worked on a store it had created, but failed on one created by `/learn:init`.
 - `recommendation_engine.py` crashed on any task whose complexity stayed at the default ("add tests"). Nothing ran it with ordinary input.
 - `agent_performance_tracker.py` and `group_performance_tracker.py` crashed on an empty store, which is the state of every fresh install.
 
@@ -80,7 +81,7 @@ python lib/validate-claude-plugin.py  # plugin checks, including missing script 
 
 ## What Is Tested
 
-149 tests:
+160 tests:
 
 | File | Tests | Covers |
 |---|---|---|
@@ -91,10 +92,11 @@ python lib/validate-claude-plugin.py  # plugin checks, including missing script 
 | `tests/unit/test_agent_error_helper.py` | 17 | `agent_error_helper.py`: agent name suggestions, including `autonomous-agent:` names |
 | `tests/unit/test_learning_analytics.py` | 17 | `learning_analytics.py` (`/learn:analytics`) |
 | `tests/test_mobile_responsiveness.py` | 15 | Dashboard layout at phone and tablet sizes |
+| `tests/unit/test_validate_claude_plugin.py` | 9 | `validate-claude-plugin.py`: which script references it finds |
 | `tests/unit/test_recommendation_engine.py` | 6 | `recommendation_engine.py` (`/monitor:recommend`) |
 | `tests/unit/test_claude_plugin_validator.py` | 4 | `claude_plugin_validator.py` (`/validate:plugin`) |
 | `tests/unit/test_performance_trackers.py` | 4 | Agent and group performance summaries on an empty store |
-| `tests/unit/test_quality_history_flow.py` | 3 | `/learn:init`, then storing an assessment, then the analytics report |
+| `tests/unit/test_quality_history_flow.py` | 5 | `quality_history.json` shared by `/learn:init`, `learning_engine.py`, assessment storage and the analytics report |
 
 `tests/conftest.py` puts `lib/` on `sys.path` and holds shared fixtures. `tests/test_suite_validator.py` is a helper, not a test file.
 

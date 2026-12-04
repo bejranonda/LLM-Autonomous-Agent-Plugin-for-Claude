@@ -26,7 +26,7 @@ It checks:
 - **Directory structure**: `.claude-plugin/` exists, and counts agents, skills, commands and `lib/` files
 - **Marketplace sync**: the version listed in `.claude-plugin/marketplace.json` matches `plugin.json`
 - **File formats**: every Markdown file with frontmatter has valid YAML
-- **Script references**: every script that a command, agent, skill or `bin/` wrapper runs (`${CLAUDE_PLUGIN_ROOT}/lib/...`, `$ROOT/lib/...` or `'script': 'lib/...'`) exists
+- **Script references**: every script that a command, agent, skill or `bin/` wrapper runs (`${CLAUDE_PLUGIN_ROOT}/lib/...`, `$ROOT/lib/...`, `'script': 'lib/...'`, or an interpreter on a relative path such as `python lib/...`) exists
 
 Problems are either issues (minus 10 points each) or warnings (minus 2 points each). Any issue fails the run with exit code 1; otherwise the exit code is 0. A missing script is an issue, so CI fails when a component runs a script that doesn't exist.
 

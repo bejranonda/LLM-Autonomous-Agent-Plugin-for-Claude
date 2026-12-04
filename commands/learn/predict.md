@@ -341,33 +341,9 @@ ls -la .claude-patterns/
 /learn:predict --action quality-trend --days 3
 ```
 
-## API Usage (Programmatic Access)
+## Programmatic Access
 
-### Python Example
-```python
-import requests
-
-# Get comprehensive predictive analytics
-response = requests.post('/learn:predict')
-analytics = response.json()
-
-print("Quality Trend:", analytics['quality_trend_prediction'])
-print("Top Skills:", analytics['optimal_skills_prediction'])
-print("Learning Velocity:", analytics['learning_velocity_prediction'])
-```
-
-### JavaScript Example
-```javascript
-// Get optimization opportunities
-fetch('/learn:predict', {
-  method: 'POST',
-  body: JSON.stringify({ action: 'opportunities' })
-})
-.then(response => response.json())
-.then(data => {
-  console.log('Opportunities:', data.optimization_opportunities.opportunities);
-});
-```
+There is no HTTP API. `/learn:predict` runs inside Claude Code and reads the files in `.claude-patterns/`. To use the same data from a script, read those JSON files directly, or run `python ${CLAUDE_PLUGIN_ROOT}/lib/learning_analytics.py export-json --output summary.json` for a summary of patterns, quality and skills.
 
 ## Best Practices
 

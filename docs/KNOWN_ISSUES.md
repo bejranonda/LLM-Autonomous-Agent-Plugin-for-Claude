@@ -7,6 +7,7 @@ Issues fixed in each release, then the ones that remain.
 Found by running every example in the documentation on a fresh install.
 
 - **[FIXED] `/learn:init` broke quality assessment storage**: `pattern_storage.py init` wrote `quality_history.json` as `{"history": []}`, while `assessment_storage.py`, the dashboard and `learning_analytics.py` use `quality_assessments`. The first assessment stored after `/learn:init` failed with `KeyError`. `init` now writes `quality_assessments`, and `assessment_storage.py` adds missing keys to files that older versions created.
+- **[FIXED] `learning_engine.py` used a different file shape**: it stored `quality_history.json` as a bare list, so its `status` failed after `/learn:init`, and its assessments showed as 0 in the dashboard. It now uses the shared shape and still reads old list files.
 - **[FIXED] Assessments without an execution time crashed**: `assessment_storage.py` compared a missing `execution_time_minutes` with a number.
 - **[FIXED] `/monitor:recommend` and `bin/recommend` crashed** with `UnboundLocalError` for any task whose complexity stayed at the default, such as "add tests".
 - **[FIXED] Performance summaries crashed on a fresh install**: `agent_performance_tracker.py` and `group_performance_tracker.py` raised `KeyError` when there was no data yet.

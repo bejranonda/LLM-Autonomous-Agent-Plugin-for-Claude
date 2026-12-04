@@ -53,7 +53,7 @@ Expected: `Score: 100/100, Status: PERFECT`. If lower, fix before release. The v
 py -m pytest tests/ -q
 ```
 
-Expected: `149 passed, 0 skipped, 0 warnings`. Any `skipped` result is a regression of the v8.4.0 test-integrity fix — the `try/except ImportError -> @pytest.mark.skipif` anti-pattern has crept back in. Any warnings should be investigated.
+Expected: `160 passed, 0 skipped, 0 warnings`. Any `skipped` result is a regression of the v8.4.0 test-integrity fix — the `try/except ImportError -> @pytest.mark.skipif` anti-pattern has crept back in. Any warnings should be investigated.
 
 ## Lint Sweep (1 second, before any release)
 
@@ -68,7 +68,7 @@ Expected: `All checks passed!`. Ruff config is in `ruff.toml`.
 Before bumping the version, confirm:
 
 - [ ] Validator: 100/100
-- [ ] pytest: 149 passed / 0 skipped / 0 warnings
+- [ ] pytest: 160 passed / 0 skipped / 0 warnings
 - [ ] ruff: clean
 - [ ] Working tree has only intended changes (`git status` is clean except for staged work)
 - [ ] No `TODO`/`FIXME` introduced in production code (only in approved placeholders)

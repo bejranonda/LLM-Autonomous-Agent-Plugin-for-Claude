@@ -20,7 +20,7 @@ claude plugin install autonomous-agent@llm-autonomous-agent-plugin-for-claude
 
 ## Install without GitHub access
 
-Download `Source code (zip)` from the [latest release](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/releases/latest), extract it, and add the extracted folder as a marketplace:
+On a machine with internet access, download `Source code (zip)` from the [latest release](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/releases/latest). Copy the zip to the machine without access, extract it, and add the extracted folder as a marketplace:
 
 ```bash
 claude plugin marketplace add ./LLM-Autonomous-Agent-Plugin-for-Claude-8.5.1
@@ -56,6 +56,8 @@ You should see `autonomous-agent@llm-autonomous-agent-plugin-for-claude` with th
 /learn:analytics     # what the plugin has learned so far
 ```
 
+If a short name like `/learn:init` doesn't work, for example because another plugin has a command with the same name, type `/autonomous-agent:` and pick the command from the list.
+
 Installing the plugin does not change your main agent. To route every message through the orchestrator, see [Run the orchestrator as your main agent](../README.md#run-the-orchestrator-as-your-main-agent-optional).
 
 ## Requirements
@@ -69,7 +71,7 @@ On Windows, `python3` is often a Microsoft Store placeholder. The `bin/` wrapper
 
 ## Where data is stored
 
-Pattern and quality data stays on your machine: in `${CLAUDE_PLUGIN_DATA}` when the plugin is installed, otherwise in `.claude-patterns/` in your project. Each project learns separately.
+Pattern and quality data stays on your machine. The commands keep it in `.claude-patterns/` in the project you run them in, so each project learns separately. Scripts run without a directory option, such as the `bin/` wrappers, use `${CLAUDE_PLUGIN_DATA}` when Claude Code sets it and `.claude-patterns/` in the current directory otherwise; pass `--dir .claude-patterns` to read a project's data.
 
 ## Update
 

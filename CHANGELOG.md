@@ -11,6 +11,7 @@ Bug fixes found by running every example in the documentation on a fresh install
 
 ### Fixed
 - **Quality assessments failed after `/learn:init`.** `pattern_storage.py init` wrote `quality_history.json` as `{"history": []}`, while `assessment_storage.py`, the dashboard and `learning_analytics.py` use `quality_assessments`, so the first assessment stored afterwards failed with `KeyError`. `init` now writes `quality_assessments`. `assessment_storage.py` adds missing keys to files that older versions created, and no longer crashes when an assessment has no execution time.
+- `learning_engine.py` stored `quality_history.json` as a bare list. Its `status` failed after `/learn:init` (`KeyError: -1`), `assessment_storage.py` could not add to a file it had created, and the dashboard and `/learn:analytics` showed its assessments as 0 because it wrote only `quality_score` (0 to 1). It now uses the shared `{"quality_assessments": [...]}` shape, still reads old list files, and also writes `overall_score` (0 to 100).
 - `/monitor:recommend` and `bin/recommend` crashed with `UnboundLocalError` for any task whose complexity stayed at the default, such as "add tests".
 - `agent_performance_tracker.py` and `group_performance_tracker.py` summaries crashed with `KeyError` before any data was recorded.
 - `/validate:plugin` (`claude_plugin_validator.py`) counted 1 of this plugin's 41 commands, because it didn't look in category folders, and scored the plugin 0/100. Its CRLF check now covers shell scripts and `bin/`, where CRLF breaks bash, instead of Python files.
@@ -18,6 +19,7 @@ Bug fixes found by running every example in the documentation on a fresh install
 - 16 command files and 3 skills referred to commands by names from before the category folders (`/auto-analyze`, `/quality-check`, `/organize-workspace` and others), or to `/apply-pr-fixes` and `/apply-fix`, which never existed.
 - `lib/scripts/validate-plugin.sh` and `.bat` ran deleted scripts. They now run `lib/validate-claude-plugin.py`.
 - `lib/comprehensive_performance_test.py` ran four deleted scripts.
+- `/learn:predict` showed Python and JavaScript API examples that could not work; there is no HTTP API.
 - Three skills had no `version` in their frontmatter.
 
 ### Changed
@@ -25,11 +27,12 @@ Bug fixes found by running every example in the documentation on a fresh install
 - Rewrote the test, CI and structure sections of `TESTING.md` and the directory tree in `STRUCTURE.md`, which listed agents, skills and folders that don't exist.
 - `UPGRADE_GUIDE.md` starts with upgrading to 8.5.x. `AGENT_USAGE_GUIDE.md` uses `autonomous-agent:` agent names.
 - `docs/PR_REVIEW_SYSTEM.md` and `docs/guidelines/RESULT_PRESENTATION_GUIDELINES.md` use current command names. `docs/FOUR_TIER_ARCHITECTURE.md` no longer lists the four-tier agents as unbuilt.
+- `validate-claude-plugin.py` also checks scripts run as `python lib/...`, `bash lib/...` and similar, not only `${CLAUDE_PLUGIN_ROOT}/lib/...`.
 - `.gitattributes` keeps `.bat` files CRLF.
 - Moved `ALTERNATIVE_INSTALLATION_GUIDE.md` to `docs/archive/`.
 
 ### Added
-- 19 tests for the fixes above, 149 in total.
+- 30 tests for the fixes above, 160 in total.
 
 ### Removed
 - `lib/test_prevention_system.py`, which imported modules that no longer exist.

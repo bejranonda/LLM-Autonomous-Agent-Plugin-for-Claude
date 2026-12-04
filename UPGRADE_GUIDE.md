@@ -31,7 +31,7 @@ or add `"agent": "autonomous-agent:orchestrator"` to your `~/.claude/settings.js
 
 ### Data from older versions
 
-`/learn:init` in versions before v8.5.1 wrote `quality_history.json` with a `history` key, which stopped quality assessments from being saved. v8.5.1 adds the missing keys the next time an assessment is stored; nothing in the file is removed. You don't need to do anything.
+`/learn:init` in versions before v8.5.1 wrote `quality_history.json` with a `history` key, which stopped quality assessments from being saved. v8.5.1 adds the missing keys the next time an assessment is stored; nothing in the file is removed. A file that `learning_engine.py` wrote as a plain list is read as before and saved in the shared shape when the next assessment is added. You don't need to do anything.
 
 ---
 

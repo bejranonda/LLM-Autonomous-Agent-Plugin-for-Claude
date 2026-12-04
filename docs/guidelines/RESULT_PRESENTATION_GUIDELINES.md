@@ -167,26 +167,18 @@ Save to `.claude/reports/analyze-quality-YYYY-MM-DD.md` with complete breakdown,
 
 ### /learn:init Results
 
-**Terminal Output** (concise):
+`/learn:init` is the exception: it reports in plain text, without boxes, and writes no report file.
+
 ```
-✓ Pattern Learning Initialized
+Pattern database ready: ./.claude-patterns/
+Files: patterns.json, quality_history.json, task_queue.json, config.json
+Validation: passed
 
-Project Detected:
-• Python/FastAPI project, 127 files
-• 5 initial patterns identified
-• Database created: .claude-patterns/
-
-Next Steps:
+Next steps:
 1. Run /analyze:project to establish quality baseline
 2. Run /analyze:quality to assess current state
-3. Start working - system learns automatically!
-
-📄 Full report: .claude/reports/learn-init-2025-10-21.md
-⏱ Completed in 0.8 minutes
+3. Start working; the plugin records patterns as you go
 ```
-
-**File Report** (detailed):
-Save to `.claude/reports/learn-init-YYYY-MM-DD.md` with complete project analysis, all detected patterns, baseline metrics, framework details.
 
 ### /learn:performance Results
 
