@@ -246,37 +246,37 @@ Insights Database (.claude-patterns/insights.json)
 ### Scenario 1: Sprint Planning
 ```bash
 # Predict quality for upcoming sprint
-/predictive-analytics --action quality-trend --days 14
+/learn:predict --action quality-trend --days 14
 
 # Identify optimization opportunities for sprint
-/predictive-analytics --action opportunities
+/learn:predict --action opportunities
 
 # Get comprehensive report for planning
-/predictive-analytics --action comprehensive
+/learn:predict --action comprehensive
 ```
 
 ### Scenario 2: Team Performance Analysis
 ```bash
 # Analyze team learning velocity
-/predictive-analytics --action learning-velocity
+/learn:predict --action learning-velocity
 
 # Check prediction accuracy to build confidence
-/predictive-analytics --action accuracy
+/learn:predict --action accuracy
 
 # Identify skill gaps and opportunities
-/predictive-analytics --action optimal-skills --task-type code-review
+/learn:predict --action optimal-skills --task-type code-review
 ```
 
 ### Scenario 3: Continuous Improvement
 ```bash
 # Weekly optimization review
-/predictive-analytics --action opportunities
+/learn:predict --action opportunities
 
 # Quality trend monitoring
-/predictive-analytics --action quality-trend --days 7
+/learn:predict --action quality-trend --days 7
 
 # Skill optimization recommendations
-/predictive-analytics --action optimal-skills --top-k 5
+/learn:predict --action optimal-skills --top-k 5
 ```
 
 ## Performance Metrics
@@ -314,60 +314,36 @@ Insights Database (.claude-patterns/insights.json)
 ls -la .claude-patterns/
 
 # Initialize learning system if needed
-/learn-patterns
+/learn:init
 
 # Run some tasks to generate data
-/auto-analyze
-/quality-check
+/analyze:project
+/analyze:quality
 ```
 
 ### Issue: Low Confidence Scores
 ```bash
 # Generate more historical data for better predictions
-/auto-analyze
-/pr-review
-/static-analysis
+/analyze:project
+/dev:pr-review
+/analyze:static
 
 # Wait for more data points (minimum 5-10 needed)
-/predictive-analytics --action accuracy
+/learn:predict --action accuracy
 ```
 
 ### Issue: Slow Performance
 ```bash
 # Use specific action instead of comprehensive report
-/predictive-analytics --action quality-trend
+/learn:predict --action quality-trend
 
 # Reduce prediction horizon for faster results
-/predictive-analytics --action quality-trend --days 3
+/learn:predict --action quality-trend --days 3
 ```
 
-## API Usage (Programmatic Access)
+## Programmatic Access
 
-### Python Example
-```python
-import requests
-
-# Get comprehensive predictive analytics
-response = requests.post('/predictive-analytics')
-analytics = response.json()
-
-print("Quality Trend:", analytics['quality_trend_prediction'])
-print("Top Skills:", analytics['optimal_skills_prediction'])
-print("Learning Velocity:", analytics['learning_velocity_prediction'])
-```
-
-### JavaScript Example
-```javascript
-// Get optimization opportunities
-fetch('/predictive-analytics', {
-  method: 'POST',
-  body: JSON.stringify({ action: 'opportunities' })
-})
-.then(response => response.json())
-.then(data => {
-  console.log('Opportunities:', data.optimization_opportunities.opportunities);
-});
-```
+There is no HTTP API. `/learn:predict` runs inside Claude Code and reads the files in `.claude-patterns/`. To use the same data from a script, read those JSON files directly, or run `python ${CLAUDE_PLUGIN_ROOT}/lib/learning_analytics.py export-json --output summary.json` for a summary of patterns, quality and skills.
 
 ## Best Practices
 

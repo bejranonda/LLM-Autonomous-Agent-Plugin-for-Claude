@@ -210,10 +210,13 @@ def validate_file_formats(plugin_dir):
 
 
 # A script path that a command, agent, skill or bin wrapper tells Claude to run.
-# Matches "${CLAUDE_PLUGIN_ROOT}/lib/x.py", "$ROOT/lib/x.sh" and "'script': 'lib/x.py'".
+# Matches "${CLAUDE_PLUGIN_ROOT}/lib/x.py", "$ROOT/lib/x.sh", "'script': 'lib/x.py'"
+# and an interpreter run on a relative path ("python lib/x.py", "bash ./lib/x.sh").
 # Prose such as "create lib/auth_utils.py in your project" is deliberately not matched.
 SCRIPT_REFERENCE = re.compile(
-    r"""(?:\$\{?CLAUDE_PLUGIN_ROOT\}?/|\$ROOT/|['"]script['"]:\s*['"])(lib/[A-Za-z0-9_./-]+\.(?:py|sh))"""
+    r"""(?:\$\{?CLAUDE_PLUGIN_ROOT\}?/|\$ROOT/|['"]script['"]:\s*['"]"""
+    r"""|\b(?:python3?|py|bash|sh)\s+(?:-[A-Za-z]\s+)*(?:\./)?)"""
+    r"""(lib/[A-Za-z0-9_./-]+\.(?:py|sh))"""
 )
 
 

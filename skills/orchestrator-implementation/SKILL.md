@@ -1,6 +1,7 @@
 ---
 name: orchestrator-implementation
 description: Detailed implementation strategies for the four-tier orchestrator agent architecture including sub-agent definitions and group coordination protocols.
+version: 1.0.0
 ---
 
 # Orchestrator Implementation Reference
@@ -405,7 +406,7 @@ Every other command, including `/learn:performance`, `/monitor:recommend`, `/val
 - Comprehensive Analysis: `/analyze:project`, `/analyze:quality`
 - Advanced Validation: `/validate:fullstack`, `/validate:all`, `/validate:patterns`
 - Complex Debugging: `/debug:gui`, `/debug:eval`
-- Strategic Tasks: `/pr-review`, `/analyze:dependencies`, `/analyze:static`
+- Strategic Tasks: `/dev:pr-review`, `/analyze:dependencies`, `/analyze:static`
 
 ```python
 # Command Detection Logic (run FIRST before any analysis)

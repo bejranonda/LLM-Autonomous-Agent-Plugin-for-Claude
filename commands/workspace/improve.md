@@ -12,7 +12,7 @@ Analyzes user interactions with the autonomous agent plugin and automatically ge
 
 ## Purpose
 
-The `/improve-plugin` command serves as a bridge between user experiences and plugin evolution. It systematically analyzes how users interact with the plugin, identifies patterns, generates improvement suggestions, and stores them in a unified format that can drive continuous development.
+The `/workspace:improve` command serves as a bridge between user experiences and plugin evolution. It systematically analyzes how users interact with the plugin, identifies patterns, generates improvement suggestions, and stores them in a unified format that can drive continuous development.
 
 ## How It Works
 
@@ -97,9 +97,9 @@ The `/improve-plugin` command serves as a bridge between user experiences and pl
   ],
   "usage_insights": {
     "most_used_commands": [
-      {"command": "/auto-analyze", "usage_count": 23, "success_rate": 0.91},
+      {"command": "/analyze:project", "usage_count": 23, "success_rate": 0.91},
       {"command": "/dashboard", "usage_count": 18, "success_rate": 1.0},
-      {"command": "/eval-debug", "usage_count": 12, "success_rate": 0.92}
+      {"command": "/debug:eval", "usage_count": 12, "success_rate": 0.92}
     ],
     "least_used_features": [
       {"feature": "workspace organization", "usage_count": 3, "potential": "high"},
@@ -136,7 +136,7 @@ The `/improve-plugin` command serves as a bridge between user experiences and pl
 
 ### Basic Analysis
 ```bash
-/improve-plugin
+/workspace:improve
 ```
 
 **Default Behavior**:
@@ -149,48 +149,48 @@ The `/improve-plugin` command serves as a bridge between user experiences and pl
 ### Custom Timeframe
 ```bash
 # Analyze last 7 days
-/improve-plugin --days 7
+/workspace:improve --days 7
 
 # Analyze last 90 days
-/improve-plugin --days 90
+/workspace:improve --days 90
 
 # Analyze since specific date
-/improve-plugin --since 2025-09-01
+/workspace:improve --since 2025-09-01
 ```
 
 ### Specific Analysis Focus
 ```bash
 # Focus on debugging performance
-/improve-plugin --focus debugging
+/workspace:improve --focus debugging
 
 # Focus on quality improvements
-/improve-plugin --focus quality
+/workspace:improve --focus quality
 
 # Focus on speed/efficiency
-/improve-plugin --focus efficiency
+/workspace:improve --focus efficiency
 
 # Focus on user experience
-/improve-plugin --focus ux
+/workspace:improve --focus ux
 ```
 
 ### Output Options
 ```bash
 # Detailed JSON output
-/improve-plugin --verbose
+/workspace:improve --verbose
 
 # Summary only
-/improve-plugin --summary
+/workspace:improve --summary
 
 # Save custom report location
-/improve-plugin --output ./custom-improvements.json
+/workspace:improve --output ./custom-improvements.json
 
 # Generate actionable checklist
-/improve-plugin --checklist
+/workspace:improve --checklist
 ```
 
 ## Command Delegation
 
-The `/improve-plugin` command delegates to the **learning-engine** agent for comprehensive pattern analysis:
+The `/workspace:improve` command delegates to the **learning-engine** agent for comprehensive pattern analysis:
 
 ### Learning-Engine Agent Responsibilities
 
@@ -298,7 +298,7 @@ Pattern Utilization: +5%/week
 
 1. **User Interaction** -> Plugin executes tasks
 2. **Pattern Storage** -> Learning patterns captured
-3. **Experience Analysis** -> `/improve-plugin` generates insights
+3. **Experience Analysis** -> `/workspace:improve` generates insights
 4. **Improvement Implementation** -> Developers apply suggested improvements
 5. **Performance Monitoring** -> Dashboard tracks impact
 6. **Repeat** -> Continuous cycle of improvement

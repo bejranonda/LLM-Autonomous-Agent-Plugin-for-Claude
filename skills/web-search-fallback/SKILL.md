@@ -1,6 +1,7 @@
 ---
 name: web-search-fallback
 description: Autonomous agent-based web search fallback for when WebSearch API fails or hits limits
+version: 1.0.0
 ---
 
 # Web Search Fallback Skill

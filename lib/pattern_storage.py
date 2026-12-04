@@ -792,7 +792,9 @@ def main():
             quality_history_file = patterns_dir_path / "quality_history.json"
             if not quality_history_file.exists():
                 with open(quality_history_file, "w", encoding="utf-8") as f:
-                    json.dump({"history": []}, f, indent=2)
+                    # Same key every other script reads and writes (assessment_storage,
+                    # dashboard, learning_analytics). Older versions wrote {"history": []}.
+                    json.dump({"quality_assessments": []}, f, indent=2)
 
             config_file = patterns_dir_path / "config.json"
             config = {
@@ -820,7 +822,7 @@ def main():
             required_files = {
                 "patterns.json": {"patterns": list, "skill_effectiveness": dict},
                 "task_queue.json": {"queue": list},
-                "quality_history.json": {"history": list},
+                "quality_history.json": {"quality_assessments": list},
                 "config.json": {"version": str},
             }
 

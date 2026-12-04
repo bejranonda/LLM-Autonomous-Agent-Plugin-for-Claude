@@ -8,7 +8,7 @@ Starting in v8.1.0, the Autonomous Agent Plugin enforces strict knowledge decent
 All plugin code, agents, skills, commands, and Python utilities are installed to the plugin cache directory. Referenced via `${CLAUDE_PLUGIN_ROOT}` which Claude Code substitutes automatically.
 
 ### Persistent Data (`${CLAUDE_PLUGIN_DATA}`)
-Long-lived data (memory vectors, decision success rates, token histories) is stored in Claude's native plugin data sandbox: `~/.claude/plugins/data/{plugin-id}/`. This directory survives plugin updates.
+Scripts run without a directory option (`pattern_storage.py`, `learning_analytics.py`, the `bin/` wrappers) use Claude's plugin data directory, `~/.claude/plugins/data/{plugin-id}/`, when Claude Code sets this variable. This directory survives plugin updates. The slash commands pass `--dir .claude-patterns` instead, so their data is per project (below).
 
 ### Project Data (`.claude-patterns/`)
 Per-project learning patterns are stored in `.claude-patterns/` within the user's working directory. This is project-scoped and not part of the plugin installation.
@@ -18,7 +18,7 @@ Per-project learning patterns are stored in `.claude-patterns/` within the user'
 All components are auto-discovered by Claude Code's convention-based loader:
 - **Skills**: `skills/<name>/SKILL.md` - loaded based on task context matching
 - **Agents**: `agents/<name>.md` - available for delegation and user invocation
-- **Commands**: `commands/<category>/<name>.md` - exposed as `/autonomous-agent:<name>` slash commands
+- **Commands**: `commands/<category>/<name>.md` - exposed as slash commands such as `/analyze:quality`; if another plugin uses the same name, the plugin-prefixed form (`/autonomous-agent:...`) reaches this one
 
 ## Inter-Group Knowledge
 
@@ -45,6 +45,18 @@ This plugin can optionally integrate with an **external Brain MCP server** (a se
 ### Full integration guidelines
 
 See [`docs/guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md`](guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md) for the complete connection protocol, retrieval-path differences, classifier guardrails, and recovery procedures.
+
+## What Changed in v8.5.1
+
+- `/learn:init` now creates `quality_history.json` with the `quality_assessments` key that the other scripts read and write. `assessment_storage.py` adds missing keys to files created by older versions, and `learning_engine.py`, which used a bare list, now uses the same shape. Existing `.claude-patterns/` folders keep working.
+- Agent names in the docs and in `agent_error_helper.py` use the plugin prefix (`autonomous-agent:orchestrator`).
+- Commands, skills and guides refer to commands by their current names (`/analyze:project`, not `/auto-analyze`).
+
+## What Changed in v8.5.0
+
+- The plugin's `settings.json` is removed. It made the orchestrator the main agent for every session (see the v8.2.0 entry below). Users opt in with `claude --agent autonomous-agent:orchestrator` or their own settings.
+- `lib/learning_analytics.py` reads the pattern store from `--dir`, then `${CLAUDE_PLUGIN_DATA}`, then `.claude-patterns/`.
+- Data from the maintainer's own runs (reports, databases, pattern files) is no longer tracked or shipped.
 
 ## What Changed in v8.4.5
 

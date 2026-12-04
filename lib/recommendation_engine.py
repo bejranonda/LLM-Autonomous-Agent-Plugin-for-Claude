@@ -112,6 +112,7 @@ class RecommendationEngine:
         }
 
         complexity_score = 1  # Default to medium
+        complexity = "medium"  # Used when no level scores above the default
         for level, indicators in complexity_indicators.items():
             score = 0
             # Keyword matching

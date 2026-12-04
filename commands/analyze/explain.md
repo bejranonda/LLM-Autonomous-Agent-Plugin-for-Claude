@@ -375,7 +375,7 @@ Ready to Implement?
 * Prepare: Backup database before migration
 
 Need More Analysis?
-* Security review: /validate:security
+* Security review: /analyze:dependencies, or the autonomous-agent:security-auditor agent
 * Architecture review: /analyze:project
 * Compare with existing repos: /analyze:repository <url>
 

@@ -68,6 +68,13 @@ def test_find_closest_agents_respects_limit():
     assert len(find_closest_agents("validator", limit=2)) <= 2
 
 
+def test_find_closest_agents_accepts_plugin_prefix():
+    # Claude Code names plugin agents "autonomous-agent:<name>"
+    assert find_closest_agents("autonomous-agent:orchestrator") == ["orchestrator"]
+    assert find_closest_agents("autonomous-agent:debug-evaluator") == ["validation-controller"]
+    assert "code-analyzer" in find_closest_agents("autonomous-agent:code-analyser")
+
+
 # --- generate_helpful_error -------------------------------------------------
 
 
@@ -85,6 +92,12 @@ def test_generate_helpful_error_handles_no_match():
     assert "zzzqqqxyz" in msg
     # Falls back to listing popular agents.
     assert "orchestrator" in msg
+
+
+def test_generate_helpful_error_recommends_prefixed_names():
+    msg = generate_helpful_error("orchestratr")
+    assert "autonomous-agent:orchestrator" in msg
+    assert "WITHOUT" not in msg
 
 
 # --- suggest_agents_for_task ------------------------------------------------

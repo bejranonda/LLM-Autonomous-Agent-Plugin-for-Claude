@@ -316,19 +316,20 @@ class TestLearningEngine:
         assert result["total_assessments"] == 1
         assert result["latest_score"] == sample_quality_data["quality_score"]
 
-        # Verify assessment was stored
+        # Verify assessment was stored in the shape the dashboard and assessment_storage read
         with open(learning_engine.quality_history_file, 'r') as f:
-            history = json.load(f)
+            history = json.load(f)["quality_assessments"]
             assert len(history) == 1
 
             assessment = history[0]
             assert assessment["task_id"] == sample_quality_data["task_id"]
             assert assessment["quality_score"] == sample_quality_data["quality_score"]
+            assert assessment["overall_score"] == round(sample_quality_data["quality_score"] * 100, 1)
             assert "timestamp" in assessment
 
     @pytest.mark.unit
     def test_add_quality_assessment_existing_history(self, learning_engine, sample_quality_data):
-        """Test adding quality assessment to existing history"""
+        """Test adding to a bare-list history, the shape this script wrote before v8.5.1"""
         # Create existing history
         existing_history = [
             {
@@ -345,9 +346,9 @@ class TestLearningEngine:
         assert result["status"] == "success"
         assert result["total_assessments"] == 2
 
-        # Verify both assessments exist
+        # Verify both assessments exist, now saved in the object shape
         with open(learning_engine.quality_history_file, 'r') as f:
-            history = json.load(f)
+            history = json.load(f)["quality_assessments"]
             assert len(history) == 2
 
     @pytest.mark.unit

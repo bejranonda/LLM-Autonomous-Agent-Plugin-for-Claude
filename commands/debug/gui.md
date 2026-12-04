@@ -395,55 +395,55 @@ Shows detailed agent selection and delegation process:
 ### **Interface-Specific Debugging**
 ```bash
 # Web dashboard deep dive
-/gui-debug --web-dashboard --verbose --performance
+/debug:gui --web-dashboard --verbose --performance
 
 # CLI interface analysis
-/gui-debug --cli-interface --cross-platform
+/debug:gui --cli-interface --cross-platform
 
 # Visual components focus
-/gui-debug --visual-components --accessibility
+/debug:gui --visual-components --accessibility
 
 # Data presentation validation
-/gui-debug --data-integrity --real-time-sync
+/debug:gui --data-integrity --real-time-sync
 ```
 
 ### **Cross-Platform Testing**
 ```bash
 # Complete cross-platform validation
-/gui-debug --cross-platform --full-report
+/debug:gui --cross-platform --full-report
 
 # Browser compatibility testing
-/gui-debug --browser-compatibility --all-browsers
+/debug:gui --browser-compatibility --all-browsers
 
 # Mobile device testing
-/gui-debug --mobile-responsive --device-testing
+/debug:gui --mobile-responsive --device-testing
 ```
 
 ### **Continuous Monitoring**
 ```bash
 # Start continuous GUI monitoring with alerts
-/gui-debug --monitor --alert-threshold 80
+/debug:gui --monitor --alert-threshold 80
 
 # Monitor specific GUI components
-/gui-debug --monitor --components web-dashboard,cli-interface
+/debug:gui --monitor --components web-dashboard,cli-interface
 
 # Set custom alert thresholds for GUI health
-/gui-debug --monitor --response-time-threshold 500 --accessibility-threshold 90
+/debug:gui --monitor --response-time-threshold 500 --accessibility-threshold 90
 ```
 
 ### **Deep Diagnostics**
 ```bash
 # GUI memory profiling and leak detection
-/gui-debug --profile-gui-memory
+/debug:gui --profile-gui-memory
 
 # Cross-browser performance analysis
-/gui-debug --browser-performance
+/debug:gui --browser-performance
 
 # CLI command performance analysis
-/gui-debug --cli-performance
+/debug:gui --cli-performance
 
 # Accessibility compliance audit
-/gui-debug --accessibility-audit --wcag-2.1-aa
+/debug:gui --accessibility-audit --wcag-2.1-aa
 ```
 
 ## 🔍 Integration with Other Commands
@@ -451,36 +451,36 @@ Shows detailed agent selection and delegation process:
 ### **Before Development**
 ```bash
 # Ensure GUI system is healthy before making changes
-/gui-debug --quick-check
+/debug:gui --quick-check
 ```
 
 ### **After Changes**
 ```bash
 # Validate entire GUI system after updates
-/gui-debug --web-dashboard --cli-interface
+/debug:gui --web-dashboard --cli-interface
 ```
 
 ### **Production Deployment**
 ```bash
 # Full GUI validation before deployment
-/gui-debug --full-scan --cross-platform --accessibility
+/debug:gui --full-scan --cross-platform --accessibility
 ```
 
 ### **Troubleshooting**
 ```bash
 # Debug specific GUI interface issues
-/gui-debug --verbose --web-dashboard --performance
+/debug:gui --verbose --web-dashboard --performance
 
 # Comprehensive GUI debugging
-/gui-debug --full-scan --monitor --detailed-report
+/debug:gui --full-scan --monitor --detailed-report
 ```
 
 ## 📚 Related Commands
 
 - `/dashboard` - Launch the web monitoring dashboard
-- `/quality-check` - Run quality control on plugin components
-- `/auto-analyze` - Autonomous project analysis
-- `/performance-report` - Generate performance analytics
+- `/analyze:quality` - Run quality control on plugin components
+- `/analyze:project` - Autonomous project analysis
+- `/learn:performance` - Generate performance analytics
 - `/validate` - General validation of tools and processes
 
 ## 🎯 Success Criteria

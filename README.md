@@ -1,6 +1,6 @@
 # Autonomous Agent plugin for Claude Code
 
-[![Version](https://img.shields.io/badge/version-8.5.0-blue.svg)](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/releases/tag/v8.5.0)
+[![Version](https://img.shields.io/badge/version-8.5.1-blue.svg)](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/releases/tag/v8.5.1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#install)
 
@@ -153,7 +153,7 @@ More: [docs/UNIFIED_DASHBOARD_GUIDE.md](docs/UNIFIED_DASHBOARD_GUIDE.md).
 
 ## Where your data goes
 
-- **Pattern and quality data** stays on your machine: in `${CLAUDE_PLUGIN_DATA}` when installed as a plugin, otherwise in `.claude-patterns/` in your project.
+- **Pattern and quality data** stays on your machine, in `.claude-patterns/` in the project where you run the commands. Scripts run without `--dir` use `${CLAUDE_PLUGIN_DATA}` when it is set.
 - **The dashboard** listens on `127.0.0.1` by default. `--host 0.0.0.0` opens it to your network, so only use that on a network you trust.
 - **Your code** is processed by whatever model Claude Code is using, the same as without the plugin. `/dev:model-switch` can point Claude Code at GLM instead of Claude.
 - **Brain MCP** is optional. If you connect it, knowledge from your sessions is stored on that server. See [docs/guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md](docs/guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md).
@@ -162,7 +162,7 @@ More: [docs/UNIFIED_DASHBOARD_GUIDE.md](docs/UNIFIED_DASHBOARD_GUIDE.md).
 
 ```bash
 pip install -r requirements.txt
-pytest            # 130 tests
+pytest            # 160 tests
 ruff check lib/ tests/
 python lib/validate-claude-plugin.py
 ```

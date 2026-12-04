@@ -72,6 +72,29 @@ class AssessmentStorage:
             if not file_path.exists():
                 with open(file_path, "w") as f:
                     json.dump(default_structure, f, indent=2)
+            else:
+                self._add_missing_keys(file_path, default_structure)
+
+    @staticmethod
+    def _add_missing_keys(file_path: Path, default_structure: Dict[str, Any]):
+        """Add the top-level keys this class needs to a file another script created.
+
+        /learn:init (pattern_storage.py init) writes smaller files, for example
+        quality_history.json without "metadata". Existing data is kept; files
+        that are unreadable or not a JSON object are left alone.
+        """
+        try:
+            with open(file_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            return
+        if not isinstance(data, dict):
+            return
+        missing = {key: value for key, value in default_structure.items() if key not in data}
+        if missing:
+            data.update(missing)
+            with open(file_path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2)
 
     def store_assessment(self, assessment_data: Dict[str, Any]) -> bool:
         """Store assessment result from any command.
@@ -380,7 +403,8 @@ class AssessmentStorage:
         factors = []
         if assessment_record["overall_score"] >= 90:
             factors.append("high_quality_execution")
-        if assessment_record.get("execution_time_minutes", 0) < 5:
+        minutes = assessment_record.get("execution_time_minutes")
+        if minutes is not None and minutes < 5:  # only when a time was recorded
             factors.append("efficient_execution")
         if len(assessment_record.get("issues_found", [])) == 0:
             factors.append("no_issues_detected")

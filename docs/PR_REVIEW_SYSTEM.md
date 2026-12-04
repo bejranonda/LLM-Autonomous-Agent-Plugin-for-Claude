@@ -25,7 +25,7 @@ The Pull Request Review System provides comprehensive, automated code review cap
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    /pr-review Command                        │
+│                  /dev:pr-review Command                      │
 │              (User Interface & Orchestration)                │
 └────────────────────────┬────────────────────────────────────┘
                          │
@@ -57,7 +57,7 @@ The Pull Request Review System provides comprehensive, automated code review cap
 ```
 1. User Input
    ↓
-2. /pr-review {PR_NUMBER}
+2. /dev:pr-review {PR_NUMBER}
    ↓
 3. Fetch PR Data (git/gh CLI)
    ↓
@@ -77,7 +77,7 @@ The Pull Request Review System provides comprehensive, automated code review cap
    ↓
 8. Create Report
    ├─ Terminal: Concise summary (15-20 lines)
-   └─ File: Detailed report (.reports/pr-review/)
+   └─ File: Detailed report (.data/reports/pr-review/)
    ↓
 9. Learning Integration
    └─ Store patterns, accuracy metrics
@@ -267,30 +267,25 @@ def find_duplicates(items):
 
 ```bash
 # Review PR by number
-/pr-review 123
+/dev:pr-review 123
 
 # Review specific branch
-/pr-review feature/authentication
+/dev:pr-review feature/authentication
 
 # Review current branch changes
-/pr-review
+/dev:pr-review
 ```
 
-### Advanced Usage
+### Applying Fixes
 
-```bash
-# Apply all auto-fixes
-/apply-pr-fixes 123
+There is no separate command for fixes. After a review, ask in the same session:
 
-# Apply specific fix
-/apply-fix issue-42
-
-# View review history
-/pr-review-history
-
-# View analytics
-/pr-review-analytics
+```text
+apply all auto-fixable issues from the PR 123 review
+apply fix issue-42
 ```
+
+`/learn:analytics` shows what the plugin has learned from past reviews.
 
 ---
 
@@ -328,7 +323,7 @@ def find_duplicates(items):
 
 ✅ Auto-fixable Issues: 8/15
 
-📄 Detailed Report: .reports/pr-review/pr-123-2025-01-15.md
+📄 Detailed Report: .data/reports/pr-review/pr-123-2025-01-15.md
 
 ⏱️  Review completed in 2m 34s
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -336,7 +331,7 @@ def find_duplicates(items):
 
 ### File Report (Comprehensive)
 
-Full report saved to `.reports/pr-review/pr-{NUMBER}-{DATE}.md` includes:
+Full report saved to `.data/reports/pr-review/pr-{NUMBER}-{DATE}.md` includes:
 
 1. **Summary**: Title, author, risk score, change categories
 2. **Security Analysis**: All vulnerabilities with CWE/OWASP mapping
@@ -562,10 +557,10 @@ for future_reviews:
 - `agents/pr-reviewer.md` - Comprehensive PR review agent
 
 ### Command
-- `commands/pr-review.md` - Slash command with workflow
+- `commands/dev/pr-review.md` - Slash command with workflow
 
 ### Documentation
-- `PR_REVIEW_SYSTEM.md` - This comprehensive guide
+- `docs/PR_REVIEW_SYSTEM.md` - This comprehensive guide
 
 ---
 

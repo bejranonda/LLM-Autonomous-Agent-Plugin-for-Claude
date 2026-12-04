@@ -2,3 +2,5 @@
 # With CRLF, bash fails with "\r: command not found".
 bin/* text eol=lf
 *.sh text eol=lf
+# Windows batch files need CRLF.
+*.bat text eol=crlf

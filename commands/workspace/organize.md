@@ -56,16 +56,16 @@ Automatically organizes your workspace by moving files to appropriate directorie
 
 ```bash
 # Basic workspace organization
-/organize-workspace
+/workspace:organize
 
 # Dry run to see what would be moved
-/organize-workspace --dry-run
+/workspace:organize --dry-run
 
 # Include archive cleanup (remove reports > 90 days)
-/organize-workspace --cleanup
+/workspace:organize --cleanup
 
 # Skip link validation for faster execution
-/organize-workspace --no-validate-links
+/workspace:organize --no-validate-links
 ```
 
 ## Output
@@ -107,7 +107,7 @@ project/
 
 ## Integration
 
-The `/organize-workspace` command integrates with:
+The `/workspace:organize` command integrates with:
 
 - **workspace-organizer agent**: Handles the actual file operations
 - **validation-standards skill**: Ensures links are properly validated
@@ -124,7 +124,7 @@ The `/organize-workspace` command integrates with:
 
 ### Example 1: Basic Organization
 ```bash
-User: /organize-workspace
+User: /workspace:organize
 
 System: Moved 3 reports to data/reports/generated/
         Fixed 2 broken links in README.md
@@ -133,7 +133,7 @@ System: Moved 3 reports to data/reports/generated/
 
 ### Example 2: With Cleanup
 ```bash
-User: /organize-workspace --cleanup
+User: /workspace:organize --cleanup
 
 System: Archived 5 old reports (>90 days)
         Consolidated 2 .reports directories
@@ -142,7 +142,7 @@ System: Archived 5 old reports (>90 days)
 
 ## When to Use
 
-Run `/organize-workspace` when:
+Run `/workspace:organize` when:
 - Root directory has many report files
 - Multiple `.reports*` directories exist
 - Documentation links are broken
@@ -151,7 +151,7 @@ Run `/organize-workspace` when:
 
 ## Automation
 
-The orchestrator can automatically suggest `/organize-workspace` when:
+The orchestrator can automatically suggest `/workspace:organize` when:
 - Workspace health drops below 70/100
 - More than 5 report files in root directory
 - Broken links detected in documentation
@@ -174,13 +174,12 @@ The orchestrator can automatically suggest `/organize-workspace` when:
 
 ## Related Commands
 
-- `/validate-patterns` - Validate pattern learning consistency
-- `/quality-check` - Run after organization to ensure quality
-- `/learn-patterns` - Initialize pattern learning system
+- `/validate:patterns` - Validate pattern learning consistency
+- `/analyze:quality` - Run after organization to ensure quality
+- `/learn:init` - Initialize pattern learning system
 
 ## See Also
 
-- [Workspace Organization Guide](../docs/guidelines/WORKSPACE_ORGANIZATION.md)
-- [Link Validation Standards](../skills/validation-standards/SKILL.md)
-- [Workspace-Organizer Agent](../agents/workspace-organizer.md)
+- [Link Validation Standards](../../skills/validation-standards/SKILL.md)
+- [Workspace-Organizer Agent](../../agents/workspace-organizer.md)
 ---

@@ -1,8 +1,7 @@
 #!/bin/bash
-# Plugin Validation Script for Linux/Mac
-# Usage: ./validate-plugin.sh [options]
-
-set -e  # Exit on any error
+# Plugin validation for Linux and macOS.
+# Runs lib/validate-claude-plugin.py, the same check CI runs.
+# Usage: run from the plugin root: ./lib/scripts/validate-plugin.sh
 
 # Color codes for output
 RED='\033[0;31m'
@@ -16,50 +15,40 @@ echo -e " Autonomous Agent Plugin Validation"
 echo -e "========================================${NC}"
 echo
 
-# Check if Python is installed
-if ! command -v python3 &> /dev/null; then
-    if ! command -v python &> /dev/null; then
-        echo -e "${RED}ERROR: Python is not installed${NC}"
-        echo "Please install Python from https://python.org"
-        exit 1
-    else
-        PYTHON_CMD="python"
-    fi
-else
+# Use python3 if it runs, otherwise python
+if python3 -c "" &> /dev/null; then
     PYTHON_CMD="python3"
+elif python -c "" &> /dev/null; then
+    PYTHON_CMD="python"
+else
+    echo -e "${RED}ERROR: Python is not installed${NC}"
+    echo "Please install Python from https://python.org"
+    exit 1
 fi
 
-# Check if plugin validator exists
-if [ ! -f "lib/plugin_validator.py" ]; then
-    echo -e "${RED}ERROR: Plugin validator not found at lib/plugin_validator.py${NC}"
+if [ ! -f "lib/validate-claude-plugin.py" ]; then
+    echo -e "${RED}ERROR: Validator not found at lib/validate-claude-plugin.py${NC}"
     echo "Please run this script from the plugin root directory"
     exit 1
 fi
 
-# Check if PyYAML is installed
+# The validator needs PyYAML
 if ! $PYTHON_CMD -c "import yaml" &> /dev/null; then
     echo -e "${YELLOW}Installing PyYAML dependency...${NC}"
-    pip install PyYAML
-    if [ $? -ne 0 ]; then
+    if ! $PYTHON_CMD -m pip install PyYAML; then
         echo -e "${RED}ERROR: Failed to install PyYAML${NC}"
         echo "Please run: pip install PyYAML"
         exit 1
     fi
 fi
 
-# Run validation with all arguments passed to this script
-$PYTHON_CMD lib/plugin_validator.py "$@"
+$PYTHON_CMD lib/validate-claude-plugin.py
 VALIDATION_EXIT_CODE=$?
 
-# Display result based on exit code
 echo
-if [ $VALIDATION_EXIT_CODE -eq 2 ]; then
-    echo -e "${RED}Validation FAILED due to errors${NC}"
-    exit 2
-elif [ $VALIDATION_EXIT_CODE -eq 1 ]; then
-    echo -e "${YELLOW}Validation COMPLETED with issues found${NC}"
-    exit 1
+if [ $VALIDATION_EXIT_CODE -eq 0 ]; then
+    echo -e "${GREEN}Validation PASSED${NC}"
 else
-    echo -e "${GREEN}Validation PASSED successfully${NC}"
-    exit 0
+    echo -e "${RED}Validation FAILED, see the issues above${NC}"
 fi
+exit $VALIDATION_EXIT_CODE

@@ -241,7 +241,7 @@ Commits Since Release: 24
 
 Change Breakdown:
 +- 🎉 Features: 3 commits
-|  +- feat: add /dev-auto command
+|  +- feat: add /dev:auto command
 |  +- feat: add interactive suggestions
 |  +- feat: .gitignore management
 +- 🐛 Bug Fixes: 2 commits
@@ -380,7 +380,7 @@ Staging Changes:
 +- ✅ No unexpected changes
 
 Creating Commit:
-+- Message: "release: v3.4.0 - Add /dev-auto and suggestions"
++- Message: "release: v3.4.0 - Add /dev:auto and suggestions"
 +- Files: 5 modified
 +- ✅ Commit created: abc1234
 
@@ -597,7 +597,7 @@ Automatically updates:
 
 ## Integration with Learning System
 
-The `/release-dev` command integrates with the autonomous learning system:
+The `/dev:release` command integrates with the autonomous learning system:
 
 **Pattern Storage**:
 - Version bump decisions and reasoning

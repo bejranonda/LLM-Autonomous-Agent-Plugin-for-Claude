@@ -28,40 +28,40 @@ Automated report organization and management system that categorizes, archives, 
 /workspace:reports
 
 # Quick organization (current reports only)
-/organize-reports --quick
+/workspace:reports --quick
 
 # Deep organization (includes archival and compression)
-/organize-reports --deep
+/workspace:reports --deep
 ```
 
 ### Advanced Organization Options
 ```bash
 # Custom organization with specific rules
-/organize-reports \
+/workspace:reports \
   --archive-policy 90days \
   --compress-old \
   --remove-duplicates \
   --create-index
 
 # Organize specific report types
-/organize-reports --type validation
-/organize-reports --type quality,performance
+/workspace:reports --type validation
+/workspace:reports --type quality,performance
 
 # Organize by date range
-/organize-reports --date-range "2024-01-01..2024-01-31"
-/organize-reports --older-than 30days
+/workspace:reports --date-range "2024-01-01..2024-01-31"
+/workspace:reports --older-than 30days
 ```
 
 ### Dry Run and Preview
 ```bash
 # Preview organization without making changes
-/organize-reports --dry-run
+/workspace:reports --dry-run
 
 # Show detailed analysis before organizing
-/organize-reports --analyze
+/workspace:reports --analyze
 
 # Interactive mode with confirmation prompts
-/organize-reports --interactive
+/workspace:reports --interactive
 ```
 
 ## Organization Structure
@@ -414,22 +414,22 @@ generate-summary --type performance --format markdown --output performance-summa
 ### With Validation Commands
 ```bash
 # Run validation then organize results
-/validate-fullstack
-/organize-reports --type validation --quick
+/validate:fullstack
+/workspace:reports --type validation --quick
 ```
 
 ### With Quality Commands
 ```bash
 # Quality check with report organization
-/quality-check
-/organize-reports --type quality --create-index
+/analyze:quality
+/workspace:reports --type quality --create-index
 ```
 
 ### With Learning Commands
 ```bash
 # Analyze patterns and organize findings
-/auto-analyze
-/organize-reports --deep --extract-metadata
+/analyze:project
+/workspace:reports --deep --extract-metadata
 ```
 
 ## Retention Policies
@@ -462,7 +462,7 @@ retention_policies:
 ### Custom Retention Rules
 ```bash
 # Set custom retention policy
-/organize-reports \
+/workspace:reports \
   --archive-policy 6months \
   --keep-critical \
   --compress-old \
@@ -506,13 +506,13 @@ chmod -R 755 .data/reports/
 # Check disk usage
 df -h
 # Free up space
-/organize-reports --compress-old --archive-policy 30days
+/workspace:reports --compress-old --archive-policy 30days
 ```
 
 **Search Index Corruption**:
 ```bash
 # Rebuild index
-/organize-reports --rebuild-index
+/workspace:reports --rebuild-index
 ```
 
 ### Recovery Procedures
@@ -529,7 +529,7 @@ find . -name "*validation*" -type f
 # Remove corrupted index
 rm -f .data/reports/index/*.json
 # Rebuild from scratch
-/organize-reports --rebuild-index --deep
+/workspace:reports --rebuild-index --deep
 ```
 
 ## Integration with Learning System

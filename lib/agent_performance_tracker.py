@@ -403,7 +403,16 @@ class AgentPerformanceTracker:
         total_tasks = perf_data["metadata"]["total_tasks_tracked"]
 
         if total_agents == 0:
-            return {"total_agents": 0, "total_tasks": 0, "summary": "No performance data available"}
+            # Same keys as the populated summary, so callers can format it without checks
+            return {
+                "total_agents": 0,
+                "total_tasks": total_tasks,
+                "average_quality_score": 0,
+                "average_success_rate": 0,
+                "top_performers": [],
+                "weak_performers": [],
+                "summary": "No performance data available",
+            }
 
         # Calculate averages across all agents
         all_quality_scores = []

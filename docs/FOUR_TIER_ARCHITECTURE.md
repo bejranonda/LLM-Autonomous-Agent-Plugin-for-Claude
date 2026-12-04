@@ -1,8 +1,8 @@
 # Four-Tier Agent Group Architecture
 
-**Version**: 7.0.0
-**Date**: 2025-01-05
-**Status**: Active Development
+**Introduced in**: v7.0.0 (2025-01-05)
+**Applies to**: v8.5.1
+**Status**: Implemented. Group visualization in the dashboard is not built yet.
 
 ## Overview
 
@@ -682,15 +682,17 @@ Threshold: 70/100 minimum for delivery
 - ✓ User preference learning
 - ✓ Pattern learning system
 
-### In Progress (v7.0.0)
-- [ ] Four-tier group structure
-- [ ] Group 2 agents (strategic-planner, preference-coordinator)
-- [ ] Group 4 agents (post-execution-validator, performance-optimizer, continuous-improvement)
-- [ ] Enhanced orchestrator for four-tier coordination
-- [ ] Group collaboration system
-- [ ] Group performance tracking
-- [ ] Inter-group knowledge transfer
-- [ ] Enhanced dashboard with group visualization
+### Added in v7.0.0
+- ✓ Four-tier group structure
+- ✓ Group 2 agents (strategic-planner, preference-coordinator)
+- ✓ Group 4 agents (post-execution-validator, performance-optimizer, continuous-improvement)
+- ✓ Orchestrator coordinating the four groups
+- ✓ Group collaboration system (`lib/group_collaboration_system.py`)
+- ✓ Group performance tracking (`lib/group_performance_tracker.py`)
+- ✓ Inter-group knowledge transfer (`lib/inter_group_knowledge_transfer.py`)
+
+### Not Built Yet
+- [ ] Dashboard with group visualization (`/monitor:groups` reports group data as text)
 
 ### Future Enhancements
 - [ ] Predictive decision-making (Group 2 predicts outcomes)
@@ -728,4 +730,4 @@ The four-tier architecture represents a significant evolution in autonomous agen
 
 This architecture enables true autonomous operation where every task makes the entire system smarter, leading to continuously improving performance and user satisfaction.
 
-**Next Step**: Implementation of Group 2 and Group 4 agents and enhanced inter-group communication systems.
+The Quality, Iterations and User Satisfaction rows in the comparison above were targets when v7.0.0 was designed, not measurements.

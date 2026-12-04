@@ -18,28 +18,14 @@ Complete guide to using the autonomous Claude agent plugin with automatic learni
 
 ### Installation
 
-**Linux/Mac**:
-```bash
-# Clone and install
-git clone https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude.git
-mkdir -p ~/.config/claude/plugins
-cp -r LLM-Autonomous-Agent-Plugin-for-Claude ~/.config/claude/plugins/autonomous-agent
+In a Claude Code session:
 
-# Restart Claude Code
-claude
+```text
+/plugin marketplace add bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude
+/plugin install autonomous-agent@llm-autonomous-agent-plugin-for-claude
 ```
 
-**Windows PowerShell**:
-```powershell
-# Clone and install
-git clone https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude.git
-$pluginPath = "$env:USERPROFILE\.config\claude\plugins"
-New-Item -ItemType Directory -Force -Path $pluginPath
-Copy-Item -Recurse -Force "LLM-Autonomous-Agent-Plugin-for-Claude" "$pluginPath\autonomous-agent"
-
-# Restart Claude Code
-claude
-```
+Other ways to install, how to update, and requirements: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ### Initialize Learning for Your Project
 

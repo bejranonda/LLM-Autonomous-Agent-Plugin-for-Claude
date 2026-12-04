@@ -1,6 +1,7 @@
 @echo off
-REM Plugin Validation Script for Windows
-REM Usage: validate-plugin.bat [options]
+REM Plugin validation for Windows.
+REM Runs lib\validate-claude-plugin.py, the same check CI runs.
+REM Usage: run from the plugin root: lib\scripts\validate-plugin.bat
 
 setlocal
 
@@ -12,18 +13,17 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Check if plugin validator exists
-if not exist "lib\plugin_validator.py" (
-    echo ERROR: Plugin validator not found at lib\plugin_validator.py
+if not exist "lib\validate-claude-plugin.py" (
+    echo ERROR: Validator not found at lib\validate-claude-plugin.py
     echo Please run this script from the plugin root directory
     exit /b 1
 )
 
-REM Check if PyYAML is installed
+REM The validator needs PyYAML
 python -c "import yaml" >nul 2>&1
 if errorlevel 1 (
     echo Installing PyYAML dependency...
-    pip install PyYAML
+    python -m pip install PyYAML
     if errorlevel 1 (
         echo ERROR: Failed to install PyYAML
         echo Please run: pip install PyYAML
@@ -31,26 +31,19 @@ if errorlevel 1 (
     )
 )
 
-REM Run validation with all arguments passed to this script
 echo.
 echo ========================================
 echo  Autonomous Agent Plugin Validation
 echo ========================================
 echo.
 
-python lib\plugin_validator.py %*
+python lib\validate-claude-plugin.py
 
-REM Check exit code
-if errorlevel 2 (
+if errorlevel 1 (
     echo.
-    echo Validation FAILED due to errors
-    exit /b 2
-) else if errorlevel 1 (
-    echo.
-    echo Validation COMPLETED with issues found
+    echo Validation FAILED, see the issues above
     exit /b 1
-) else (
-    echo.
-    echo Validation PASSED successfully
-    exit /b 0
 )
+echo.
+echo Validation PASSED
+exit /b 0

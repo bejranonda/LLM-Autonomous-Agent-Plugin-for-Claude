@@ -4,6 +4,14 @@ All notable changes to the Autonomous Claude Agent Plugin will be documented in 
 
 > **Note (v8.4.0+)**: The canonical changelog is now the root [`CHANGELOG.md`](../CHANGELOG.md), which follows the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format. This `docs/CHANGELOG.md` retains the older v1.0.0-v8.3.0 history. Brief summaries of v8.4.x releases are included below for discoverability; full details are in the root changelog.
 
+## [8.5.1] - 2026-12-04
+
+### Fixes Found by Testing the Docs
+- Fixed six crashes: quality assessments after `/learn:init`, `learning_engine.py status` after `/learn:init`, assessments without a time, `/monitor:recommend` for default-complexity tasks, and agent and group summaries on a fresh install.
+- `/validate:plugin` now finds commands in category folders (it scored this plugin 0/100) and checks CRLF in shell scripts.
+- Commands and skills use current command names; agent advice uses `autonomous-agent:` names.
+- Rewrote the installation, `lib/`, validation, testing and structure docs from what ships. 30 new tests, 160 in total.
+
 ## [8.5.0] - 2026-12-04
 
 ### Publish Readiness

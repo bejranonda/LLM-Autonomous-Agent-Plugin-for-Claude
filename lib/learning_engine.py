@@ -9,7 +9,7 @@ this script handles file I/O, JSON operations, and data management.
 Usage (called by learning-engine agent):
     python learning_engine.py init --project-context '{"type": "python", "frameworks": ["fastapi"]}'
     python learning_engine.py capture --pattern '{"type": "function", "name": "auth"}'
-    python learning_engine.py status --dir .claude-patterns
+    python learning_engine.py --data-dir .claude-patterns status
 """
 import json
 import argparse
@@ -55,7 +55,7 @@ class LearningEngine:
 
         # Initialize quality_history.json
         if not self.quality_history_file.exists():
-            quality_data = []
+            quality_data = {"quality_assessments": []}
             with open(self.quality_history_file, "w") as f:
                 json.dump(quality_data, f, indent=2)
 
@@ -128,7 +128,7 @@ class LearningEngine:
 
         # Initialize quality_history.json
         if not self.quality_history_file.exists():
-            quality_data = []
+            quality_data = {"quality_assessments": []}
             with open(self.quality_history_file, "w") as f:
                 json.dump(quality_data, f, indent=2)
             results["files_created"].append("quality_history.json")
@@ -251,38 +251,56 @@ class LearningEngine:
                 status["analytics"] = {"total_patterns": 0}
 
             if self.quality_history_file.exists():
-                with open(self.quality_history_file, "r") as f:
-                    quality_data = json.load(f)
+                assessments = self._read_quality_history()["quality_assessments"]
                 # Only add quality_assessments to analytics if there are actual assessments
-                if quality_data:
-                    status["analytics"]["quality_assessments"] = len(quality_data)
-                    status["analytics"]["latest_quality_score"] = quality_data[-1].get("quality_score", 0)
+                if assessments:
+                    latest = assessments[-1]
+                    status["analytics"]["quality_assessments"] = len(assessments)
+                    status["analytics"]["latest_quality_score"] = latest.get("quality_score", latest.get("overall_score", 0))
 
             return status
         except Exception as e:
             return {"status": "error", "error": str(e), "message": "Failed to get status"}
 
+    def _read_quality_history(self) -> Dict[str, Any]:
+        """Load quality_history.json as {"quality_assessments": [...], ...}.
+
+        pattern_storage.py init (/learn:init), assessment_storage.py and the
+        dashboard all use this object. Before v8.5.1 this script wrote a bare
+        list instead; such a file is read as the list of assessments and is
+        saved in the object shape the next time an assessment is added.
+        """
+        if not self.quality_history_file.exists():
+            return {"quality_assessments": []}
+        with open(self.quality_history_file, "r") as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            return {"quality_assessments": data}
+        if not isinstance(data, dict):
+            raise ValueError("quality_history.json must hold a JSON object")
+        if not isinstance(data.get("quality_assessments"), list):
+            data["quality_assessments"] = []
+        return data
+
     def add_quality_assessment(self, quality_data: Dict[str, Any]) -> Dict[str, Any]:
         """Add quality assessment to history"""
         try:
-            # Load existing quality history
-            if self.quality_history_file.exists():
-                with open(self.quality_history_file, "r") as f:
-                    history = json.load(f)
-            else:
-                history = []
+            history = self._read_quality_history()
 
             # Add new assessment with timestamp
             new_assessment = {"timestamp": datetime.now().isoformat(), **quality_data}
-            history.append(new_assessment)
+            score = quality_data.get("quality_score")
+            if "overall_score" not in new_assessment and isinstance(score, (int, float)) and not isinstance(score, bool):
+                # The dashboard and /learn:analytics read overall_score on a 0-100 scale
+                new_assessment["overall_score"] = round(score * 100, 1) if 0 <= score <= 1 else score
+            history["quality_assessments"].append(new_assessment)
 
-            # Save (with optional cleanup for old entries)
             with open(self.quality_history_file, "w") as f:
                 json.dump(history, f, indent=2)
 
             return {
                 "status": "success",
-                "total_assessments": len(history),
+                "total_assessments": len(history["quality_assessments"]),
                 "latest_score": quality_data.get("quality_score", 0),
             }
         except Exception as e:
