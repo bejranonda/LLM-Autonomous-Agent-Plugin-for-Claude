@@ -195,7 +195,7 @@ Troubleshooting:
 Searched locations:
   [X] C:\Users\{user}\.claude\plugins\marketplaces\LLM-Autonomous-Agent-Plugin-for-Claude
   [X] C:\Users\{user}\.config\claude\plugins\marketplaces\LLM-Autonomous-Agent-Plugin-for-Claude
-  [OK] D:\Git\Werapol\AutonomousAgent
+  [OK] <plugin-root>
   ...
 ```
 
@@ -203,8 +203,8 @@ Searched locations:
 
 ```
 ERROR: Script 'nonexistent.py' not found
-Plugin found at: D:\Git\Werapol\AutonomousAgent
-But script not found in: D:\Git\Werapol\AutonomousAgent/lib/
+Plugin found at: <plugin-root>
+But script not found in: <plugin-root>/lib/
 ```
 
 ## Benefits

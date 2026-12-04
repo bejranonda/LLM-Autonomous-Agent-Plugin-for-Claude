@@ -32,19 +32,8 @@ jobs:
       run: |
         pytest tests/ -v
         
-    - name: Check Plugin Structure
+    - name: Validate plugin
       run: |
-        if [ ! -f .claude-plugin/plugin.json ]; then
-            echo "plugin.json missing!"
-            exit 1
-        fi
-        
-        # Verify required directories exist
-        for dir in commands agents skills; do
-            if [ ! -d "$dir" ]; then
-                echo "$dir directory missing!"
-                exit 1
-            fi
-        done
-        
-        echo "Plugin structure validation passed."
+        # Manifest, marketplace version sync, YAML frontmatter, and that every
+        # script a command, agent, skill or bin wrapper runs exists in lib/.
+        python lib/validate-claude-plugin.py

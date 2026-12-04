@@ -389,9 +389,10 @@ async function select_skills_intelligently(task_context) {
 
 **Commands that use DIRECT EXECUTION** (bypass full analysis for speed):
 - Infrastructure: `/monitor:dashboard` (start dashboard service)
-- Data Display: `/learn:analytics`, `/learn:performance` (show reports)
-- Utilities: `/workspace:organize`, `/workspace:reports` (file organization)
-- Simple Tools: `/monitor:recommend`, `/learn:init`, `/validate:plugin` (basic operations)
+- Data Display: `/learn:analytics` (show report)
+- Simple Tools: `/learn:init` (basic operations)
+
+Every other command, including `/learn:performance`, `/monitor:recommend`, `/validate:plugin`, `/validate:web` and the `/workspace:*` commands, has no dedicated script. Follow the instructions in that command's own file.
 
 **CRITICAL: /learn:init PATTERN LOADING RULES**:
 - **DO NOT LOAD existing patterns** - this command creates them
@@ -431,40 +432,6 @@ def detect_special_command(user_input):
             'args': parse_learning_analytics_args(user_input)
         }
 
-    if cmd.startswith('/learn:performance'):
-        return {
-            'type': 'direct_execution',
-            'command': 'performance_report',
-            'script': 'lib/performance_report.py',
-            'args': parse_performance_report_args(user_input)
-        }
-
-    # Workspace organization commands - direct Python execution (utility functions)
-    if cmd.startswith('/workspace:organize'):
-        return {
-            'type': 'direct_execution',
-            'command': 'organize_workspace',
-            'script': 'lib/workspace_organizer.py',
-            'args': parse_organize_workspace_args(user_input)
-        }
-
-    if cmd.startswith('/workspace:reports'):
-        return {
-            'type': 'direct_execution',
-            'command': 'organize_reports',
-            'script': 'lib/report_organizer.py',
-            'args': parse_organize_reports_args(user_input)
-        }
-
-    # Pattern management commands - direct Python execution (simple operations)
-    if cmd.startswith('/learn:patterns'):
-        return {
-            'type': 'direct_execution',
-            'command': 'pattern_management',
-            'script': 'lib/pattern_management.py',
-            'args': parse_pattern_management_args(user_input)
-        }
-
     # User preference commands - direct Python execution (preference management)
     if cmd.startswith('/preferences:') or cmd.startswith('/prefs:'):
         pref_action = cmd.split(':')[1].split()[0]
@@ -484,24 +451,6 @@ def detect_special_command(user_input):
             'args': parse_suggestion_args(user_input)
         }
 
-    # Recommendation system - direct Python execution (simple recommendations)
-    if cmd.startswith('/monitor:recommend'):
-        return {
-            'type': 'direct_execution',
-            'command': 'smart_recommendations',
-            'script': 'lib/smart_recommender.py',
-            'args': parse_smart_recommendations_args(user_input)
-        }
-
-    # Plugin validation - direct Python execution (utility validation)
-    if cmd.startswith('/validate:plugin'):
-        return {
-            'type': 'direct_execution',
-            'command': 'plugin_validation',
-            'script': 'lib/plugin_validator.py',
-            'args': parse_plugin_validation_args(user_input)
-        }
-
     # Learning initialization - direct Python execution (simple tool)
     if cmd.startswith('/learn:init'):
         return {
@@ -516,41 +465,8 @@ def detect_special_command(user_input):
     # Note: Complex analytical commands like /debug:eval, /debug:gui, and /validate:commands
     # should go through full autonomous analysis for pattern learning, skill selection, and quality control
 
-    if cmd.startswith('/validate:web'):
-        return {
-            'type': 'direct_execution',
-            'command': 'validate_web',
-            'script': 'lib/web_validator.py',
-            'args': parse_web_validation_args(user_input)
-        }
-
-    # Workspace commands - direct Python execution (workspace utilities)
-    if cmd.startswith('/workspace:distribution-ready'):
-        return {
-            'type': 'direct_execution',
-            'command': 'workspace_distribution_ready',
-            'script': 'lib/distribution_preparer.py',
-            'args': parse_workspace_distribution_ready_args(user_input)
-        }
-
     # Note: /workspace:improve is a complex analytical command that should go through
     # full autonomous analysis for pattern learning and improvement generation
-
-    if cmd.startswith('/workspace:update-about'):
-        return {
-            'type': 'direct_execution',
-            'command': 'workspace_update_about',
-            'script': 'lib/about_updater.py',
-            'args': parse_about_update_args(user_input)
-        }
-
-    if cmd.startswith('/workspace:update-readme'):
-        return {
-            'type': 'direct_execution',
-            'command': 'workspace_update_readme',
-            'script': 'lib/readme_updater.py',
-            'args': parse_readme_update_args(user_input)
-        }
 
     # All other commands should go through full autonomous analysis
     # Complex commands like /dev:auto, /analyze:project, /validate:fullstack, etc.
@@ -632,179 +548,6 @@ def parse_learning_analytics_args(user_input):
         parts = cmd.split('--dir')[1].strip().split()
         if parts:
             args['dir'] = parts[0]
-
-    return args
-
-def parse_performance_report_args(user_input):
-    """Parse performance report command arguments."""
-    args = {
-        'action': 'show',
-        'dir': '.claude-patterns',
-        'output': None,
-        'format': None,
-        'days': 30
-    }
-
-    cmd = user_input.strip()
-
-    if 'export' in cmd:
-        args['action'] = 'export'
-
-    if '--output' in cmd:
-        parts = cmd.split('--output')[1].strip().split()
-        if parts:
-            args['output'] = parts[0]
-
-    if '--dir' in cmd:
-        parts = cmd.split('--dir')[1].strip().split()
-        if parts:
-            args['dir'] = parts[0]
-
-    if '--days' in cmd:
-        parts = cmd.split('--days')[1].strip().split()
-        if parts and parts[0].isdigit():
-            args['days'] = int(parts[0])
-
-    return args
-
-def parse_organize_workspace_args(user_input):
-    """Parse workspace organization command arguments."""
-    args = {
-        'action': 'organize',
-        'target': '.',
-        'dry_run': False,
-        'backup': True
-    }
-
-    cmd = user_input.strip()
-
-    if '--dry-run' in cmd:
-        args['dry_run'] = True
-
-    if '--no-backup' in cmd:
-        args['backup'] = False
-
-    if '--target' in cmd:
-        parts = cmd.split('--target')[1].strip().split()
-        if parts:
-            args['target'] = parts[0]
-
-    return args
-
-def parse_organize_reports_args(user_input):
-    """Parse report organization command arguments."""
-    args = {
-        'action': 'organize',
-        'source': '.claude/reports',
-        'archive_old': True,
-        'days_threshold': 90
-    }
-
-    cmd = user_input.strip()
-
-    if '--source' in cmd:
-        parts = cmd.split('--source')[1].strip().split()
-        if parts:
-            args['source'] = parts[0]
-
-    if '--no-archive' in cmd:
-        args['archive_old'] = False
-
-    if '--days' in cmd:
-        parts = cmd.split('--days')[1].strip().split()
-        if parts and parts[0].isdigit():
-            args['days_threshold'] = int(parts[0])
-
-    return args
-
-def parse_pattern_management_args(user_input):
-    """Parse pattern management command arguments."""
-    args = {
-        'action': 'show',
-        'dir': '.claude-patterns',
-        'pattern_type': None,
-        'export': None
-    }
-
-    cmd = user_input.strip()
-
-    if 'export' in cmd:
-        args['action'] = 'export'
-    elif 'validate' in cmd:
-        args['action'] = 'validate'
-    elif 'clean' in cmd:
-        args['action'] = 'clean'
-
-    if '--dir' in cmd:
-        parts = cmd.split('--dir')[1].strip().split()
-        if parts:
-            args['dir'] = parts[0]
-
-    if '--type' in cmd:
-        parts = cmd.split('--type')[1].strip().split()
-        if parts:
-            args['pattern_type'] = parts[0]
-
-    if '--export' in cmd:
-        parts = cmd.split('--export')[1].strip().split()
-        if parts:
-            args['export'] = parts[0]
-
-    return args
-
-def parse_smart_recommendations_args(user_input):
-    """Parse smart recommendations command arguments."""
-    args = {
-        'task_description': None,
-        'context': 'current',
-        'count': 3,
-        'show_confidence': True
-    }
-
-    cmd = user_input.strip()
-
-    # Extract task description after command
-    if '--task' in cmd:
-        parts = cmd.split('--task')[1].strip()
-        args['task_description'] = parts
-
-    if '--context' in cmd:
-        parts = cmd.split('--context')[1].strip().split()
-        if parts:
-            args['context'] = parts[0]
-
-    if '--count' in cmd:
-        parts = cmd.split('--count')[1].strip().split()
-        if parts and parts[0].isdigit():
-            args['count'] = int(parts[0])
-
-    if '--no-confidence' in cmd:
-        args['show_confidence'] = False
-
-    return args
-
-def parse_plugin_validation_args(user_input):
-    """Parse plugin validation command arguments."""
-    args = {
-        'plugin_path': '.',
-        'strict_mode': False,
-        'output_format': 'table'
-    }
-
-    cmd = user_input.strip()
-
-    if '--strict' in cmd:
-        args['strict_mode'] = True
-
-    if '--format' in cmd:
-        parts = cmd.split('--format')[1].strip().split()
-        if parts:
-            args['output_format'] = parts[0]
-
-    if '--path' in cmd:
-        parts = cmd.split('--path')[1].strip().split()
-        if parts:
-            args['plugin_path'] = parts[0]
 
     return args
 
@@ -921,81 +664,6 @@ def parse_queue_args(user_input):
 
     return args
 
-def parse_web_validation_args(user_input):
-    """Parse web validation command arguments."""
-    args = {
-        'url': None,
-        'comprehensive': False,
-        'debug': False,
-        'auto_fix': False
-    }
-
-    cmd = user_input.strip()
-
-    # Extract URL from command
-    if len(cmd.split()) > 1:
-        potential_url = cmd.split()[1]
-        if potential_url.startswith(('http://', 'https://')):
-            args['url'] = potential_url
-
-    # Parse flags
-    if '--comprehensive' in cmd:
-        args['comprehensive'] = True
-    if '--debug' in cmd:
-        args['debug'] = True
-    if '--auto-fix' in cmd:
-        args['auto_fix'] = True
-
-    return args
-
-def parse_about_update_args(user_input):
-    """Parse about update command arguments."""
-    args = {
-        'repo': None,
-        'description': None,
-        'topics': None
-    }
-
-    cmd = user_input.strip()
-
-    if '--repo' in cmd:
-        parts = cmd.split('--repo')[1].strip().split()
-        if parts:
-            args['repo'] = parts[0]
-
-    if '--description' in cmd:
-        parts = cmd.split('--description')[1].strip().split()
-        if parts:
-            args['description'] = ' '.join(parts)
-
-    if '--topics' in cmd:
-        parts = cmd.split('--topics')[1].strip().split()
-        if parts:
-            args['topics'] = parts[0]
-
-    return args
-
-def parse_readme_update_args(user_input):
-    """Parse README update command arguments."""
-    args = {
-        'style': 'smart',
-        'sections': None
-    }
-
-    cmd = user_input.strip()
-
-    if '--style' in cmd:
-        parts = cmd.split('--style')[1].strip().split()
-        if parts:
-            args['style'] = parts[0]
-
-    if '--sections' in cmd:
-        parts = cmd.split('--sections')[1].strip().split()
-        if parts:
-            args['sections'] = parts[0]
-
-    return args
-
 def parse_learn_init_args(user_input):
     """Parse learn init command arguments."""
     args = {
@@ -1022,33 +690,6 @@ def parse_learn_init_args(user_input):
 
 # Parser functions for complex analytical commands removed - they now go through autonomous analysis
 # These commands benefit from pattern learning, skill selection, and quality control
-
-def parse_workspace_distribution_ready_args(user_input):
-    """Parse workspace distribution ready command arguments."""
-    args = {
-        'target': '.',
-        'clean': False,
-        'validate': True,
-        'output': None
-    }
-
-    cmd = user_input.strip()
-
-    # Parse target directory
-    if len(cmd.split()) > 1:
-        args['target'] = cmd.split()[1]
-
-    # Parse flags
-    if '--clean' in cmd:
-        args['clean'] = True
-    if '--no-validate' in cmd:
-        args['validate'] = False
-    if '--output' in cmd:
-        parts = cmd.split('--output')[1].strip().split()
-        if parts:
-            args['output'] = parts[0]
-
-    return args
 
 def parse_preference_args(user_input):
     """Parse preference command arguments."""
@@ -1482,137 +1123,6 @@ def handle_special_command(command_info):
             print(f"[ERROR] Error initializing learning system: {e}")
             print("   Please check permissions and disk space")
             return False
-
-        elif command_info['command'] == 'performance_report':
-            # Build Python command for performance report
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            cmd.append(args['action'])
-            if args['dir'] != '.claude-patterns':
-                cmd.extend(['--dir', args['dir']])
-            if args['output']:
-                cmd.extend(['--output', args['output']])
-            if args['days'] != 30:
-                cmd.extend(['--days', str(args['days'])])
-            return execute_python_command(cmd, "Performance Report")
-
-        elif command_info['command'] == 'organize_workspace':
-            # Build Python command for workspace organization
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            if args['dry_run']:
-                cmd.append('--dry-run')
-            if not args['backup']:
-                cmd.append('--no-backup')
-            if args['target'] != '.':
-                cmd.extend(['--target', args['target']])
-            return execute_python_command(cmd, "Workspace Organization")
-
-        elif command_info['command'] == 'organize_reports':
-            # Build Python command for report organization
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            if args['source'] != '.claude/reports':
-                cmd.extend(['--source', args['source']])
-            if not args['archive_old']:
-                cmd.append('--no-archive')
-            if args['days_threshold'] != 90:
-                cmd.extend(['--days', str(args['days_threshold'])])
-            return execute_python_command(cmd, "Report Organization")
-
-        elif command_info['command'] == 'pattern_management':
-            # Build Python command for pattern management
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            cmd.append(args['action'])
-            if args['dir'] != '.claude-patterns':
-                cmd.extend(['--dir', args['dir']])
-            if args['pattern_type']:
-                cmd.extend(['--type', args['pattern_type']])
-            if args['export']:
-                cmd.extend(['--export', args['export']])
-            return execute_python_command(cmd, "Pattern Management")
-
-        elif command_info['command'] == 'smart_recommendations':
-            # Build Python command for smart recommendations
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            if args['task_description']:
-                cmd.extend(['--task', args['task_description']])
-            if args['context'] != 'current':
-                cmd.extend(['--context', args['context']])
-            if args['count'] != 3:
-                cmd.extend(['--count', str(args['count'])])
-            if not args['show_confidence']:
-                cmd.append('--no-confidence')
-            return execute_python_command(cmd, "Smart Recommendations")
-
-        elif command_info['command'] == 'plugin_validation':
-            # Build Python command for plugin validation
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            if args['plugin_path'] != '.':
-                cmd.extend(['--path', args['plugin_path']])
-            if args['strict_mode']:
-                cmd.append('--strict')
-            if args['output_format'] != 'table':
-                cmd.extend(['--format', args['output_format']])
-            return execute_python_command(cmd, "Plugin Validation")
-
-        # Removed: debug_eval, debug_gui, and validate_commands now go through autonomous analysis
-        # These complex analytical commands benefit from pattern learning, skill selection, and quality control
-
-        elif command_info['command'] == 'validate_web':
-            # Build Python command for web validation
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            if args['url']:
-                cmd.append(args['url'])
-            if args['comprehensive']:
-                cmd.append('--comprehensive')
-            if args['debug']:
-                cmd.append('--debug')
-            if args['auto_fix']:
-                cmd.append('--auto-fix')
-            return execute_python_command(cmd, "Web Validation")
-
-        elif command_info['command'] == 'workspace_distribution_ready':
-            # Build Python command for distribution preparation
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            if args['target'] != '.':
-                cmd.append(args['target'])
-            if args['clean']:
-                cmd.append('--clean')
-            if not args['validate']:
-                cmd.append('--no-validate')
-            if args['output']:
-                cmd.extend(['--output', args['output']])
-            return execute_python_command(cmd, "Distribution Preparation")
-
-        # Removed: workspace_improve now goes through autonomous analysis for complex pattern analysis
-
-        elif command_info['command'] == 'workspace_update_about':
-            # Build Python command for About section update
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            if args['repo']:
-                cmd.extend(['--repo', args['repo']])
-            if args['description']:
-                cmd.extend(['--description', args['description']])
-            if args['topics']:
-                cmd.extend(['--topics', args['topics']])
-            return execute_python_command(cmd, "About Section Update")
-
-        elif command_info['command'] == 'workspace_update_readme':
-            # Build Python command for README update
-            cmd = ['python', command_info['script']]
-            args = command_info['args']
-            if args['style'] != 'smart':
-                cmd.extend(['--style', args['style']])
-            if args['sections']:
-                cmd.extend(['--sections', args['sections']])
-            return execute_python_command(cmd, "README Update")
 
         elif command_info['command'].startswith('queue_'):
             # Build Python command for queue operations

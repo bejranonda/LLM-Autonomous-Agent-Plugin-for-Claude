@@ -174,8 +174,8 @@ Comprehensive validation of completed work by:
 
 3. **No Regressions** (5 points):
    ```bash
-   # Compare with baseline performance
-   python ${CLAUDE_PLUGIN_ROOT}/lib/performance_comparison.py --baseline v1.0 --current HEAD
+   # Run the project's own benchmarks or timing tests on the baseline and on HEAD,
+   # then compare the results. The plugin ships no benchmark script of its own.
 
    # Check for performance regressions in key areas
    ```
@@ -192,8 +192,7 @@ Comprehensive validation of completed work by:
 
 1. **API Contract Validation** (5 points):
    ```bash
-   # Validate API contracts synchronized
-   python ${CLAUDE_PLUGIN_ROOT}/lib/api_contract_validator.py
+   # Validate API contracts synchronized: delegate to the api-contract-validator agent
 
    # Check:
    # - Frontend expects what backend provides
@@ -327,11 +326,12 @@ pydocstyle module/ &
 python benchmark_performance.py
 
 # Layer 4: Integration (parallel)
-python ${CLAUDE_PLUGIN_ROOT}/lib/api_contract_validator.py &
+# API contracts: delegate to the api-contract-validator agent
 python manage.py check &
 
 # Layer 5: User Experience (sequential - needs implementation analysis)
-python ${CLAUDE_PLUGIN_ROOT}/lib/preference_validator.py --check-alignment
+python ${CLAUDE_PLUGIN_ROOT}/lib/user_preference_learner.py --action summary
+# Compare the implementation with the preferences this prints
 
 # Wait for all
 wait

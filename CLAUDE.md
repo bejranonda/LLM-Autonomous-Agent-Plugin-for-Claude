@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is an **Autonomous Claude Agent Plugin** that demonstrates true autonomous AI behavior through pattern learning, skill auto-selection, background task execution, comprehensive quality control, and advanced token optimization. The plugin implements a "Brain-Hand Collaboration" model where the orchestrator agent makes strategic decisions autonomously while specialized agents and skills execute tasks with focused expertise and intelligent resource optimization.
 
 **Platform**: Claude Code CLI only (uses subagents, not compatible with claude.ai web/mobile)
-**Version**: 8.4.5
+**Version**: 8.5.0
 
 ## Development Guidelines
 
@@ -36,14 +36,13 @@ print("⚠️ Warning message")           # ❌ Fails on Windows
 - Cross-platform compatibility requires ASCII-only output
 
 **Validation:**
-Run `python detect_fix_emojis.py --directory lib` to check for emoji usage.
+Search for non-ASCII characters before committing, for example `grep -nP '[^\x00-\x7F]' lib/*.py`.
 
 ### 🏗️ Development & Distribution Architecture
 
 **IMPORTANT**: This project uses a dual-mode dashboard system that supports both development and distribution environments. Before making changes to dashboard functionality, please read:
 
 - **[Development & Distribution Architecture](docs/DEVELOPMENT_DISTRIBUTION_ARCHITECTURE.md)** - Complete guide to dual-mode system
-- **[Distribution Validation Report](DISTRIBUTION_VALIDATION_REPORT.md)** - Validation results and testing procedures
 
 #### Quick Reference for Dashboard Changes
 
@@ -90,7 +89,7 @@ python .claude-patterns/dashboard.py --no-browser --port 5001
 ### Component Structure
 
 ```
-.claude-plugin/plugin.json          # Plugin manifest (v8.4.5)
+.claude-plugin/plugin.json          # Plugin manifest (v8.5.0)
 
 agents/                              # 36 specialized agents (4 groups)
 ├── orchestrator.md                 # Four-tier coordinator
@@ -102,6 +101,7 @@ agents/                              # 36 specialized agents (4 groups)
 skills/                              # 27 knowledge packages
 commands/                            # 41 slash commands (10 categories)
 lib/                                 # 60+ Python utilities
+bin/                                 # 4 wrappers added to PATH: dashboard, learning-analytics, pattern-storage, recommend
 ```
 
 `patterns/autofix-patterns.json` is NOT a shipped file - it is in `.gitignore` ("Local patterns and performance data, computer-specific") and is treated by `unified_parameter_storage.py` as optional legacy seed data that gets migrated into `.claude-patterns/` if a user happens to have one locally. A fresh install has no `patterns/` directory at all.
@@ -281,10 +281,20 @@ When modifying this plugin:
 
 ## Common Development Tasks
 
-This repository contains **configuration files** (Markdown + JSON), not executable code. There are no build, test, or lint commands. The plugin is "tested" by:
-1. Installing in Claude Code
-2. Using it in actual projects
-3. Verifying autonomous behavior and pattern learning
+Most of the plugin is Markdown (agents, skills, commands), but `lib/` holds Python scripts that the commands run. Before a release, run:
+
+```bash
+pip install -r requirements.txt
+python -m pytest tests/ -q            # unit tests
+python -m ruff check lib/ tests/       # lint
+python lib/validate-claude-plugin.py   # manifest, versions, and that every script a component runs exists
+claude plugin validate .               # Claude Code's own plugin checks
+```
+
+CI runs the first three on every push and pull request. Then test the plugin itself:
+1. Install it in Claude Code (or start `claude --plugin-dir .`)
+2. Use it in a real project
+3. Check the autonomous behavior and pattern learning
 
 ## Integration Points
 
@@ -382,17 +392,14 @@ All Python scripts in `lib/` directory feature Windows compatibility (v1.4):
 - Pattern retrieval with relevance scoring
 - Used by learning-engine agent
 
-**task_queue.py**:
-- Priority-based task management
-- Status tracking (pending/running/completed/failed)
-- Used for coordinating background tasks
-- CLI interface for manual task management
+**learning_analytics.py**:
+- Read-only report of patterns, quality trend, and skill and agent effectiveness
+- `show`, `export-json` and `export-md` subcommands
+- Used by `/learn:analytics`
 
-**quality_tracker.py**:
-- Records quality metrics over time
-- Trend analysis (improving/stable/declining)
-- Multi-metric tracking (code, tests, docs, patterns)
-- Used by quality-controller agent
+**quality_control_check.py**:
+- Scores the plugin repo itself: syntax, structure, documentation, patterns
+- Writes a detailed report to `.claude/reports/`
 
 ### Integration Notes
 

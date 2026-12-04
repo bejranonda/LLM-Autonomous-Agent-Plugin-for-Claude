@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.5.0] - 2026-12-04
+
+Publish readiness: every script the plugin runs now exists, installing the plugin no longer changes your main agent, and no data from the maintainer's machine ships with it.
+
+### Changed
+- **The orchestrator is no longer forced on as the main agent.** The plugin's `settings.json` set `"agent": "orchestrator"`, so every session of everyone who installed the plugin ran as the orchestrator. Claude Code also reports a plugin's `agent` setting as deprecated. The file is removed; the README explains how to opt in with `claude --agent autonomous-agent:orchestrator` or your own settings. Slash commands still hand work to the orchestrator as before.
+- `bin/` wrappers now use `python3` only when it actually runs and fall back to `python` (on Windows `python3` is often a Microsoft Store stub), and find `lib/` from their own location when `CLAUDE_PLUGIN_ROOT` is not set. A new `.gitattributes` keeps them LF on Windows checkouts, and they are marked executable.
+- CI now runs `lib/validate-claude-plugin.py` instead of only checking that three folders exist.
+- `requirements.txt` lists `pyyaml` and `psutil`, which `lib/` scripts import.
+
+### Fixed
+- **`/learn:analytics` and `bin/learning-analytics` called `lib/learning_analytics.py`, which did not exist** (an empty stub was removed in April). Added a real, read-only implementation with `show`, `export-json` and `export-md`, reading `patterns.json`, `quality_history.json`, `skill_metrics.json` and `agent_metrics.json`. Covered by 17 new tests. The command file's example output now matches what the script prints.
+- `skills/orchestrator-implementation` told the orchestrator to run 10 scripts that do not exist (`performance_report.py`, `workspace_organizer.py`, `report_organizer.py`, `pattern_management.py`, `smart_recommender.py`, `plugin_validator.py`, `web_validator.py`, `distribution_preparer.py`, `about_updater.py`, `readme_updater.py`) for `/learn:performance`, `/monitor:recommend`, `/validate:plugin`, `/validate:web` and five `/workspace:*` commands. Removed those routes, their handlers and argument parsers (490 lines), so the commands follow their own command files again.
+- `agents/post-execution-validator.md` ran `api_contract_validator.py`, `performance_comparison.py` and `preference_validator.py`, none of which exist. It now delegates API checks to the `api-contract-validator` agent, uses the project's own benchmarks, and reads preferences with `user_preference_learner.py --action summary`.
+- `agents/claude-plugin-validator.md` ran `lib/claude-plugin-validator.py`; the script is `lib/claude_plugin_validator.py`.
+- Removed `bin/quality-check`, which ran the deleted `lib/quality_tracker.py`.
+
+### Added
+- `lib/validate-claude-plugin.py` checks that every script a command, agent, skill or `bin/` wrapper runs exists, and fails the build if one is missing.
+- `SECURITY.md`, with private vulnerability reporting turned on for the repository.
+
+### Removed
+- Files from the maintainer's own runs are no longer tracked or shipped: 145 archived reports in `data/reports/archive/`, generated HTML and coverage reports, 5 SQLite databases, old `dashboard.py` backups and pattern data in `lib/backups/`, `.claude-patterns-test/` and `.dashboard-migration-backup/`. They are now in `.gitignore`. Tracked files went from 558 to 397.
+- Local machine paths in the docs replaced with `<plugin-root>` and `C:\Users\<you>\`.
+- Internal reports moved out of the repository root to `docs/archive/`; `MIGRATION_v7.17.0.md` moved next to its release notes in `docs/releases/`.
+
 ## [8.4.5] - 2026-06-21
 
 ### Added

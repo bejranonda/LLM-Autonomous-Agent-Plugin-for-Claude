@@ -1,6 +1,6 @@
 # Documentation Index
 
-This directory contains organized documentation for the Autonomous Agent Plugin (v8.4.5). For the most current version, always check the [root `CHANGELOG.md`](../CHANGELOG.md) and [`plugin.json`](../.claude-plugin/plugin.json).
+This directory contains organized documentation for the Autonomous Agent Plugin (v8.5.0). For the most current version, always check the [root `CHANGELOG.md`](../CHANGELOG.md) and [`plugin.json`](../.claude-plugin/plugin.json).
 
 ## Directory Structure
 
@@ -8,12 +8,13 @@ This directory contains organized documentation for the Autonomous Agent Plugin 
 - [`BRAIN_MCP_INTEGRATION_GUIDELINES.md`](guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md) - External Brain MCP server integration protocol, retrieval-path differences, classifier guardrails, recovery procedures (v8.4.5)
 - [`SESSION_START_CHECKLIST.md`](guidelines/SESSION_START_CHECKLIST.md) - Pre-flight checks for new sessions: Brain MCP probe, validator sweep, release readiness, plugin reload (v8.4.5)
 - [`RESULT_PRESENTATION_GUIDELINES.md`](guidelines/RESULT_PRESENTATION_GUIDELINES.md) - Two-tier result presentation standards for slash commands (terminal summary + file report)
-- [`MODEL_COMMUNICATION_GUIDELINE.md`](guidelines/MODEL_COMMUNICATION_GUIDELINE.md) - Cross-model communication standards and capability adaptation
+- [`MODEL_COMMUNICATION_GUIDELINES.md`](guidelines/MODEL_COMMUNICATION_GUIDELINES.md) - Cross-model communication standards and capability adaptation
 - [`prompt-agent-creating.md`](guidelines/prompt-agent-creating.md) - Guide for creating new agents
 
 ### `docs/release-notes/` - Release Notes (v6.0+)
 - [`RELEASE_NOTES.md`](release-notes/RELEASE_NOTES.md) - General release notes index
-- [`RELEASE_NOTES_v8.4.5.md`](release-notes/RELEASE_NOTES_v8.4.5.md) - Latest release (quality metric correctness, Brain MCP documentation)
+- [`RELEASE_NOTES_v8.5.0.md`](release-notes/RELEASE_NOTES_v8.5.0.md) - Latest release (publish readiness: working /learn:analytics, opt-in orchestrator, no personal data shipped)
+- [`RELEASE_NOTES_v8.4.5.md`](release-notes/RELEASE_NOTES_v8.4.5.md) - Quality metric correctness, Brain MCP documentation
 - [`RELEASE_NOTES_v8.3.0.md`](release-notes/RELEASE_NOTES_v8.3.0.md) - Dashboard rewrite
 - [`RELEASE_NOTES_v7.x.md`](release-notes/) - v7.1.0 through v7.6.3 release notes
 - [`RELEASE_NOTES_v6.x.md`](release-notes/) - v6.0.0 and v6.1.1 release notes
@@ -67,7 +68,7 @@ This directory contains organized documentation for the Autonomous Agent Plugin 
 
 ### For Users
 - **Getting Started**: [README.md](../README.md) in the root directory
-- **Latest Release**: [`RELEASE_NOTES_v8.4.5.md`](release-notes/RELEASE_NOTES_v8.4.5.md)
+- **Latest Release**: [`RELEASE_NOTES_v8.5.0.md`](release-notes/RELEASE_NOTES_v8.5.0.md)
 - **Known Issues**: [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md)
 - **Brain MCP Integration**: [`guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md`](guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md)
 
@@ -86,5 +87,5 @@ This directory contains organized documentation for the Autonomous Agent Plugin 
 ---
 
 **Last Updated**: 2026-06-21
-**Plugin Version**: 8.4.5
+**Plugin Version**: 8.5.0
 **Canonical Changelog**: [`../CHANGELOG.md`](../CHANGELOG.md) (root, Keep a Changelog format)

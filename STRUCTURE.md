@@ -3,7 +3,7 @@
 ## Directory Organization
 
 ```
-D:\Git\Werapol\AutonomousAgent\
+<plugin-root>\
 ├── .claude-plugin/
 │   └── plugin.json                          # Plugin manifest (v8.2.0)
 │
@@ -101,10 +101,7 @@ D:\Git\Werapol\AutonomousAgent\
 │   ├── dashboard                            # Launch monitoring dashboard
 │   ├── pattern-storage                      # Pattern database CLI
 │   ├── recommend                            # Recommendation engine CLI
-│   ├── quality-check                        # Quality tracker CLI
 │   └── learning-analytics                   # Learning analytics CLI
-│
-├── settings.json                            # Default plugin settings (orchestrator agent)
 │
 ├── patterns/                                 # Auto-fix patterns (v2.0)
 │   └── autofix-patterns.json                # 24 patterns, 89% success rate
@@ -318,7 +315,7 @@ Located at: `.claude-patterns/patterns.json` (auto-created)
 
 1. **Install Plugin**:
    ```bash
-   # Plugin already in D:\Git\Werapol\AutonomousAgent\
+   # Plugin already in <plugin-root>\
    # Claude Code will auto-detect it
    ```
 

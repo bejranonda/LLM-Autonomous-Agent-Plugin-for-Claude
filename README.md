@@ -1,6 +1,6 @@
 # Autonomous Agent plugin for Claude Code
 
-[![Version](https://img.shields.io/badge/version-8.4.5-blue.svg)](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/releases/tag/v8.4.5)
+[![Version](https://img.shields.io/badge/version-8.5.0-blue.svg)](https://github.com/bejranonda/LLM-Autonomous-Agent-Plugin-for-Claude/releases/tag/v8.5.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#install)
 
@@ -62,6 +62,16 @@ claude --plugin-dir ./LLM-Autonomous-Agent-Plugin-for-Claude
 ```
 
 <img width="979" height="177" alt="/learn:init output" src="https://github.com/user-attachments/assets/0a62d1d0-ed11-4b23-a8a1-fbbeb72da739" />
+
+### Run the orchestrator as your main agent (optional)
+
+Installing the plugin doesn't change your main agent. The slash commands hand work to the orchestrator when they need it. If you want every message in a session to go through the orchestrator, start Claude Code with:
+
+```bash
+claude --agent autonomous-agent:orchestrator
+```
+
+To make that the default, add `"agent": "autonomous-agent:orchestrator"` to your own `~/.claude/settings.json` or the project's `.claude/settings.json`. The orchestrator works autonomously: it plans, delegates and edits files without asking before each step, so turn this on only where you want that.
 
 ## Commands
 
@@ -152,11 +162,12 @@ More: [docs/UNIFIED_DASHBOARD_GUIDE.md](docs/UNIFIED_DASHBOARD_GUIDE.md).
 
 ```bash
 pip install -r requirements.txt
-pytest            # 113 tests
+pytest            # 130 tests
 ruff check lib/ tests/
+python lib/validate-claude-plugin.py
 ```
 
-Known problems are tracked in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md). Bug reports and pull requests are welcome.
+Known problems are tracked in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md). Bug reports and pull requests are welcome. Report security problems privately, see [SECURITY.md](SECURITY.md).
 
 ## Docs
 

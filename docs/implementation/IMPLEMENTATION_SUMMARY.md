@@ -139,7 +139,7 @@ User receives: Refactored code + quality report + learned patterns
 ## File Structure Created
 
 ```
-D:\Code\Claude\agent\
+<plugin-root>\
 ├── .claude-plugin/
 │   └── plugin.json                    ✅ Plugin manifest
 │
@@ -341,11 +341,11 @@ Result: Complete autonomous operation without human intervention
 ✅ **Background Tasks**: Parallel execution of analysis, docs, testing, optimization
 ✅ **Quality Control**: All 4 options (tests, standards, docs, patterns) with auto-fix
 ✅ **Autonomous Operation**: True self-directed workflow without human approval
-✅ **Files Organized**: All components in `D:\Code\Claude\agent\` directory
+✅ **Files Organized**: All components in `<plugin-root>\` directory
 
 ## Next Steps
 
-1. **Install**: The plugin is ready in `D:\Code\Claude\agent\`
+1. **Install**: The plugin is ready in `<plugin-root>\`
 2. **Initialize**: Run `/learn-patterns` in your projects
 3. **Use**: Simply provide tasks naturally - the agent handles everything
 4. **Monitor**: Watch patterns accumulate in `.claude/patterns/`

@@ -95,8 +95,8 @@ if plugin_path:
 
 ### Test 1: Plugin Discovery
 ```
-✅ Found plugin at: C:\Users\Nutzer\.claude\plugins\marketplaces\LLM-Autonomous-Agent-Plugin-for-Claude
-✅ Dashboard script exists: C:\Users\Nutzer\.claude\plugins\marketplaces\LLM-Autonomous-Agent-Plugin-for-Claude\lib\dashboard.py
+✅ Found plugin at: C:\Users\<you>\.claude\plugins\marketplaces\LLM-Autonomous-Agent-Plugin-for-Claude
+✅ Dashboard script exists: C:\Users\<you>\.claude\plugins\marketplaces\LLM-Autonomous-Agent-Plugin-for-Claude\lib\dashboard.py
 ```
 
 ### Test 2: Script Execution
@@ -107,7 +107,7 @@ if plugin_path:
 
 ### Test 3: Cross-Directory Test
 ```
-Testing from: C:\Users\Nutzer\AppData\Local\Temp
+Testing from: C:\Users\<you>\AppData\Local\Temp
 ✅ Plugin found from external directory
 ✅ Dashboard script path resolved correctly
 ✅ Current working directory preserved for pattern data
