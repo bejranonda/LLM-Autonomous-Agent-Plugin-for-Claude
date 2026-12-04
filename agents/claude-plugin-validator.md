@@ -351,7 +351,7 @@ immediate release.
 • Version format can be normalized
 • File encoding can be converted to UTF-8
 
-🔧 Run: python ${CLAUDE_PLUGIN_ROOT}/lib/claude-plugin-validator.py --auto-fix
+🔧 Re-check after fixing: python ${CLAUDE_PLUGIN_ROOT}/lib/claude_plugin_validator.py --dir .
 ```
 
 ## Quality Standards
@@ -404,7 +404,7 @@ else:
 ```yaml
 - name: Validate Claude Plugin
   run: |
-    python ${CLAUDE_PLUGIN_ROOT}/lib/claude-plugin-validator.py --strict
+    python ${CLAUDE_PLUGIN_ROOT}/lib/claude_plugin_validator.py --strict
     if [ $? -ne 0 ]; then
       echo "Plugin validation failed - blocking release"
       exit 1

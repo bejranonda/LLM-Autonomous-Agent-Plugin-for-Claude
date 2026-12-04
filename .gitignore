@@ -211,3 +211,10 @@ node_modules/
 # Ignore generated reports (keep structure, clean content)
 docs/reports/generated/*
 !docs/reports/generated/.gitkeep
+
+# Generated reports, databases and backups from local runs (never ship these)
+/data/
+/lib/backups/
+/.claude-patterns-test/
+/.dashboard-migration-backup/
+*.db

@@ -209,6 +209,49 @@ def validate_file_formats(plugin_dir):
     return issues, warnings
 
 
+# A script path that a command, agent, skill or bin wrapper tells Claude to run.
+# Matches "${CLAUDE_PLUGIN_ROOT}/lib/x.py", "$ROOT/lib/x.sh" and "'script': 'lib/x.py'".
+# Prose such as "create lib/auth_utils.py in your project" is deliberately not matched.
+SCRIPT_REFERENCE = re.compile(
+    r"""(?:\$\{?CLAUDE_PLUGIN_ROOT\}?/|\$ROOT/|['"]script['"]:\s*['"])(lib/[A-Za-z0-9_./-]+\.(?:py|sh))"""
+)
+
+
+def validate_script_references(plugin_dir):
+    """Validate that every plugin script the components run actually exists.
+
+    Commands, agents and skills are prompts, so nothing fails at build time
+    when one of them names a script that was renamed or deleted - the user
+    only finds out when the command runs. This check makes it a release blocker.
+    """
+    print("\nValidating Script References...")
+
+    issues = []
+    warnings = []
+
+    sources = []
+    for folder in ("commands", "agents", "skills"):
+        sources.extend(sorted((plugin_dir / folder).glob("**/*.md")))
+    if (plugin_dir / "bin").is_dir():
+        sources.extend(sorted(p for p in (plugin_dir / "bin").iterdir() if p.is_file()))
+
+    checked = set()
+    for source in sources:
+        try:
+            content = source.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue  # unreadable files are reported by validate_file_formats
+        for script in sorted(set(SCRIPT_REFERENCE.findall(content))):
+            checked.add(script)
+            if not (plugin_dir / script).is_file():
+                issues.append(f"{source.relative_to(plugin_dir).as_posix()} runs {script}, which does not exist")
+
+    if not issues:
+        print(f"  [OK] Script references: {len(checked)} scripts referenced, all present")
+
+    return issues, warnings
+
+
 def main():
     """Main validation function."""
     print("Claude Plugin Validator - Official Guidelines Compliance")
@@ -230,7 +273,12 @@ def main():
     issues, warnings = validate_marketplace_sync(plugin_dir)
     all_issues.extend(issues)
     all_warnings.extend(warnings)
+
     issues, warnings = validate_file_formats(plugin_dir)
+    all_issues.extend(issues)
+    all_warnings.extend(warnings)
+
+    issues, warnings = validate_script_references(plugin_dir)
     all_issues.extend(issues)
     all_warnings.extend(warnings)
 

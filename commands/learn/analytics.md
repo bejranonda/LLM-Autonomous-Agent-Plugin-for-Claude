@@ -1,215 +1,128 @@
 ---
 name: learn:analytics
-description: Display learning analytics dashboard with pattern progress, skill effectiveness, and trends
+description: Display learning analytics with pattern progress, quality trend, and skill and agent effectiveness
 delegates-to: autonomous-agent:orchestrator
 ---
 
-# Learning Analytics Dashboard
+# Learning Analytics
 
-Display comprehensive analytics about the autonomous agent's learning progress, including:
+Show what the plugin has learned in this project so far:
 
-- **Pattern Learning Progress**: Quality trends, learning velocity, improvement rates
-- **Skill Effectiveness**: Top performing skills, success rates, quality contributions
-- **Agent Performance**: Reliability scores, efficiency ratings, delegation patterns
-- **Skill Synergies**: Best skill combinations and their effectiveness
-- **Prediction System**: Accuracy metrics and model performance
-- **Cross-Project Learning**: Universal patterns and knowledge transfer
-- **Learning Insights**: Actionable recommendations and trend analysis
+- **Overview**: patterns stored, average quality, task success rate, recent activity
+- **Quality trend**: the most recent quality assessments and whether quality is improving, stable or declining
+- **Skills**: how often each skill was used, its success rate and quality
+- **Agents**: how many tasks each agent handled, its success rate and quality
+- **Task types**: how many tasks of each type were stored and their average quality
+- **Insights**: short, rule-based observations from the data above
 
 ## Execution
 
-Generate and display the learning analytics report:
+Run the report and show its output to the user:
 
 ```bash
-# Auto-detects plugin path whether in development or installed from marketplace
 python ${CLAUDE_PLUGIN_ROOT}/lib/learning_analytics.py show --dir .claude-patterns
 ```
 
-## Output Format
+The script is read-only. It reads `patterns.json`, `quality_history.json`, `skill_metrics.json` and `agent_metrics.json` from the data directory and never changes them. Without `--dir` it uses `${CLAUDE_PLUGIN_DATA}`, then `.claude-patterns/` in the current directory.
 
-The command produces a comprehensive terminal dashboard with:
-
-1. **Overview Section**: Total patterns, quality scores, success rates
-2. **Quality Trend Chart**: ASCII visualization of quality progression over time
-3. **Learning Velocity**: Improvement rates and trajectory analysis
-4. **Top Performing Skills**: Rankings by success rate and quality contribution
-5. **Top Performing Agents**: Rankings by reliability and efficiency
-6. **Skill Synergies**: Best skill combinations discovered
-7. **Prediction System Status**: Accuracy and model training metrics
-8. **Cross-Project Learning**: Universal pattern statistics
-9. **Learning Patterns**: Fastest and slowest learning areas
-10. **Key Insights**: Actionable recommendations based on data
+If there is no data yet, the report says so. Tell the user to run `/learn:init` and then `/analyze:quality` or any task.
 
 ## Example Output
 
 ```
-+===========================================================================+
-|           LEARNING ANALYTICS DASHBOARD - ENHANCED SYSTEM v3.0           |
-+===========================================================================+
+========================================================================
+  LEARNING ANALYTICS
+========================================================================
+  Data directory: .claude-patterns
+  Generated:      2026-01-31T12:00:00
 
-📊 OVERVIEW
----------------------------------------------------------------------------
-  Total Patterns Captured: 156
-  Overall Quality Score:   88.5/100
-  Success Rate:            92.3%
-  Recent Quality:          91.2/100 (+2.7)
-  Activity (Last 7 days):  12 patterns
-  Activity (Last 30 days): 48 patterns
+OVERVIEW
+  Patterns stored:            24
+  Average pattern quality:    88.5/100
+  Task success rate:          91.7%
+  Patterns in last 7 days:    5
+  Patterns in last 30 days:   14
+  Quality assessments:        21
+  Average assessment score:   92.8/100
+  Assessment pass rate:       95.2%
+  Quality trend:              improving
 
-📈 QUALITY TREND OVER TIME
----------------------------------------------------------------------------
-  95.0 |                                            ██████████|
-       |                                      ████████████████|
-       |                                ████████████████████  |
-       |                          ████████████████████        |
-  87.5 |                    ████████████████                  |
-       |              ████████████                            |
-       |        ████████                                      |
-       |  ████████                                            |
-  80.0 |████                                                  |
-       +------------------------------------------------------+
-         106                                             -> 156
+QUALITY TREND (last 5 assessments)
+  2026-01-20   85.0  ##########################
+  2026-01-22   88.0  ##########################
+  2026-01-25   91.0  ###########################
+  2026-01-28   94.0  ############################
+  2026-01-30   97.0  #############################
 
-  Trend: IMPROVING
+TOP SKILLS
+  name                                uses   success   quality
+  quality-standards                      8     87.5%      89.5
+  code-analysis                          4    100.0%      89.0
 
-🚀 LEARNING VELOCITY
----------------------------------------------------------------------------
-  Weeks Analyzed:          8
-  Early Average Quality:   85.3/100
-  Recent Average Quality:  91.2/100
-  Total Improvement:       +5.9 points
-  Improvement Rate:        0.74 points/week
-  Trajectory:              ACCELERATING
-  Acceleration:            +0.52 (speeding up!)
+TOP AGENTS
+  name                               tasks   success   quality
+  validation-controller                  5     80.0%      88.4
+  orchestrator                           2    100.0%      90.0
 
-⭐ TOP PERFORMING SKILLS
----------------------------------------------------------------------------
-  1. code-analysis              Success: 94.3%  Quality: 18.5
-  2. quality-standards          Success: 92.1%  Quality: 17.8
-  3. testing-strategies         Success: 89.5%  Quality: 16.2
-  4. security-patterns          Success: 91.0%  Quality: 15.9
-  5. pattern-learning           Success: 88.7%  Quality: 15.1
+TASK TYPES
+  name                               count   quality
+  refactoring                           10      90.2
+  bug_fix                                8      86.0
 
-🤖 TOP PERFORMING AGENTS
----------------------------------------------------------------------------
-  1. code-analyzer              Reliability: 96.9%  Efficiency: 1.02
-  2. quality-controller         Reliability: 95.2%  Efficiency: 0.98
-  3. test-engineer              Reliability: 93.5%  Efficiency: 0.89
-  4. documentation-generator    Reliability: 91.8%  Efficiency: 0.95
-  5. frontend-analyzer          Reliability: 90.5%  Efficiency: 1.05
-
-🔗 SKILL SYNERGIES (Top Combinations)
----------------------------------------------------------------------------
-  1. code-analysis + quality-standards    Score: 8.5  Uses: 38
-     Quality: 92.3  Success: 97.8%  [HIGHLY_RECOMMENDED]
-  2. code-analysis + security-patterns    Score: 7.2  Uses: 28
-     Quality: 91.0  Success: 96.4%  [HIGHLY_RECOMMENDED]
-
-🎯 PREDICTION SYSTEM STATUS
----------------------------------------------------------------------------
-  Status:                  ACTIVE
-  Models Trained:          15 skills
-  Prediction Accuracy:     87.5%
-  [PASS] High accuracy - automated recommendations highly reliable
-
-🌐 CROSS-PROJECT LEARNING
----------------------------------------------------------------------------
-  Status:                  ACTIVE
-  Universal Patterns:      45
-  Avg Transferability:     82.3%
-  [PASS] Knowledge transfer active - benefiting from other projects
-
-💡 KEY INSIGHTS
----------------------------------------------------------------------------
-  [PASS] Learning is accelerating! Quality improving at 0.74 points/week and speeding up
-  [PASS] Recent performance (91.2) significantly better than historical average (88.5)
-  [PASS] Highly effective skill pair discovered: code-analysis + quality-standards (8.5 synergy score)
-  [PASS] Prediction system highly accurate (87.5%) - trust automated recommendations
-  [PASS] Fastest learning in: refactoring, bug-fix
-
-+===========================================================================+
-|  Generated: 2025-10-23T14:30:52.123456                                   |
-+===========================================================================+
+INSIGHTS
+  - Quality is improving (+6.3 points over the last 10 assessments).
+  - Most effective skill: quality-standards (90/100 over 8 uses).
+========================================================================
 ```
 
-## Export Options
+## Options
+
+| Option | What it does |
+|---|---|
+| `show` | Prints the report (default) |
+| `show --limit 20` | Shows up to 20 rows per table instead of 10 |
+| `export-json --output FILE` | Writes the full report as JSON |
+| `export-md --output FILE` | Writes the full report as Markdown |
+| `--dir DIR` | Reads the pattern store from `DIR` |
 
 ### Export as JSON
+
 ```bash
-# Auto-detects plugin path
-python ${CLAUDE_PLUGIN_ROOT}/lib/learning_analytics.py export-json --output data/reports/analytics.json --dir .claude-patterns
+python ${CLAUDE_PLUGIN_ROOT}/lib/learning_analytics.py export-json --output .claude/reports/analytics.json --dir .claude-patterns
 ```
 
 ### Export as Markdown
-```bash
-# Auto-detects plugin path
-python ${CLAUDE_PLUGIN_ROOT}/lib/learning_analytics.py export-md --output data/reports/analytics.md --dir .claude-patterns
-```
 
-## Usage Scenarios
-
-### Daily Standup
-Review learning progress and identify areas needing attention:
 ```bash
-/learning-analytics
-```
-
-### Weekly Review
-Export comprehensive report for documentation:
-```bash
-# Auto-detects plugin path
-python ${CLAUDE_PLUGIN_ROOT}/lib/learning_analytics.py export-md --output weekly_analytics.md
-```
-
-### Performance Investigation
-Analyze why quality might be declining or improving:
-```bash
-/learning-analytics
-# Review Learning Velocity and Learning Patterns sections
-```
-
-### Skill Selection Validation
-Verify which skills and combinations work best:
-```bash
-/learning-analytics
-# Review Top Performing Skills and Skill Synergies sections
+python ${CLAUDE_PLUGIN_ROOT}/lib/learning_analytics.py export-md --output .claude/reports/analytics.md --dir .claude-patterns
 ```
 
 ## Interpretation Guide
 
-### Quality Scores
-- **90-100**: Excellent - Optimal performance
-- **80-89**: Good - Meeting standards
-- **70-79**: Acceptable - Some improvement needed
-- **<70**: Needs attention - Review approach
+### Quality scores
 
-### Learning Velocity
-- **Accelerating**: System is learning faster over time (optimal)
-- **Linear**: Steady improvement at constant rate (good)
-- **Decelerating**: Improvement slowing down (may need new approaches)
+Scores are shown on a 0-100 scale. Scores stored as 0.0-1.0 are scaled up.
 
-### Prediction Accuracy
-- **>85%**: High accuracy - Trust automated recommendations
-- **70-85%**: Moderate accuracy - System still learning
-- **<70%**: Low accuracy - Need more training data
+- **90-100**: Excellent
+- **80-89**: Good
+- **70-79**: Acceptable, some improvement needed
+- **Below 70**: Needs attention. 70 is the plugin's quality threshold.
 
-### Skill Synergies
-- **Score >5**: Highly recommended combination
-- **Score 2-5**: Recommended combination
-- **Score <2**: Use with caution
+### Quality trend
 
-## Frequency Recommendations
+The trend compares the older half and the newer half of the last 10 assessments:
 
-- **After every 10 patterns**: Quick check of trends
-- **Weekly**: Full review of all sections
-- **Monthly**: Deep analysis with exported reports
-- **After major changes**: Verify impact on learning
+- **improving**: the newer half is more than 2 points higher
+- **declining**: the newer half is more than 2 points lower
+- **stable**: the change is within 2 points
+- **not enough data**: fewer than 4 assessments
+
+### Skills and agents
+
+When `skill_metrics.json` or `agent_metrics.json` exist, the tables use them. Otherwise the figures are counted from the stored patterns. `n/a` means the data does not record that value.
 
 ## Notes
 
-- Analytics require at least 10 patterns for meaningful insights
-- Learning velocity requires 3+ weeks of data
-- Prediction accuracy improves with more training data
-- Cross-project learning activates automatically when enabled
-- All metrics update in real-time as new patterns are captured
----
+- The insights are simple rules, not predictions. They need a few stored tasks before they say anything useful.
+- For predictions and workflow suggestions, use `/learn:predict` and `/monitor:recommend`.
+- For a browser view of the same data, use `/monitor:dashboard`.

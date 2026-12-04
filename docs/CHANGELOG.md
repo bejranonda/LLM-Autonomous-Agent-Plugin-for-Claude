@@ -4,6 +4,14 @@ All notable changes to the Autonomous Claude Agent Plugin will be documented in 
 
 > **Note (v8.4.0+)**: The canonical changelog is now the root [`CHANGELOG.md`](../CHANGELOG.md), which follows the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format. This `docs/CHANGELOG.md` retains the older v1.0.0-v8.3.0 history. Brief summaries of v8.4.x releases are included below for discoverability; full details are in the root changelog.
 
+## [8.5.0] - 2026-12-04
+
+### Publish Readiness
+- `/learn:analytics` works again: new read-only `lib/learning_analytics.py` with 17 tests. Removed references to 14 other scripts that do not exist, and the broken `bin/quality-check` wrapper.
+- The plugin no longer sets the orchestrator as everyone's main agent; opt in with `claude --agent autonomous-agent:orchestrator`.
+- Stopped shipping the maintainer's reports, databases, backups and local paths (558 to 397 tracked files).
+- The validator now fails when a component runs a missing script, and CI runs it. Added `SECURITY.md`.
+
 ## [8.4.5] - 2026-06-21
 
 ### Quality Metric Correctness & Documentation
