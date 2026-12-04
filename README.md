@@ -144,7 +144,7 @@ More: [docs/UNIFIED_DASHBOARD_GUIDE.md](docs/UNIFIED_DASHBOARD_GUIDE.md).
 ## Where your data goes
 
 - **Pattern and quality data** stays on your machine: in `${CLAUDE_PLUGIN_DATA}` when installed as a plugin, otherwise in `.claude-patterns/` in your project.
-- **The dashboard** only listens on `127.0.0.1`.
+- **The dashboard** listens on `127.0.0.1` by default. `--host 0.0.0.0` opens it to your network, so only use that on a network you trust.
 - **Your code** is processed by whatever model Claude Code is using, the same as without the plugin. `/dev:model-switch` can point Claude Code at GLM instead of Claude.
 - **Brain MCP** is optional. If you connect it, knowledge from your sessions is stored on that server. See [docs/guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md](docs/guidelines/BRAIN_MCP_INTEGRATION_GUIDELINES.md).
 
